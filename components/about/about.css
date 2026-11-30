@@ -1,0 +1,97 @@
+.coverage-map .map-dot {
+  fill: color-mix(in srgb, var(--white) 16%, transparent);
+}
+
+.map-link {
+  fill: none;
+  stroke: var(--blue-on-dark);
+  stroke-opacity: 0.6;
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.map-node-dot {
+  fill: var(--navy);
+  stroke: var(--blue-on-dark);
+  stroke-width: 2.5;
+}
+
+.map-hq {
+  fill: var(--white);
+  stroke: var(--blue);
+  stroke-width: 4;
+}
+
+.map-hq-pulse {
+  fill: none;
+  stroke: var(--blue-on-dark);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.map-label {
+  fill: color-mix(in srgb, var(--white) 82%, transparent);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 17px;
+  /* Navy halo keeps labels readable where links pass behind them. */
+  paint-order: stroke;
+  stroke: var(--navy);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+
+.map-label-hq {
+  fill: var(--white);
+  font-family: var(--font-sora), system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.map-label-sub {
+  font-size: 14px;
+  fill: color-mix(in srgb, var(--white) 60%, transparent);
+}
+
+/* Links draw out from the head office once the map scrolls into view. */
+html.js .coverage-map:not([data-in]) .map-link {
+  stroke-dashoffset: 1;
+}
+html.js .coverage-map:not([data-in]) .map-node {
+  opacity: 0;
+}
+.map-link {
+  transition: stroke-dashoffset 1100ms var(--ease-out);
+  transition-delay: calc(var(--i) * 90ms);
+}
+.map-node {
+  transition: opacity var(--dur-base) var(--ease-out);
+  transition-delay: calc(500ms + var(--i) * 90ms);
+}
+.coverage-map[data-in] .map-hq-pulse {
+  animation: hq-pulse 2.8s var(--ease-out) 1.4s infinite;
+}
+@keyframes hq-pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .coverage-map:not([data-in]) .map-link {
+    stroke-dashoffset: 0;
+  }
+  html.js .coverage-map:not([data-in]) .map-node {
+    opacity: 1;
+  }
+  .coverage-map[data-in] .map-hq-pulse {
+    animation: none;
+  }
+}

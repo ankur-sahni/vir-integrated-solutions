@@ -1,4 +1,5 @@
-import { site, telHref, whatsappHref } from "@/config/site";
+import { site, telHref } from "@/config/site";
+import { WhatsAppLink } from "./PageName";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { buttonClass } from "@/components/ui/button";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
@@ -12,21 +13,19 @@ export function ContactDock() {
           <PhoneIcon size={18} />
           Call now
         </TrackedLink>
-        <TrackedLink href={whatsappHref()} event="whatsapp_click" location="mobile-bar" className={buttonClass("whatsapp", "md", "h-12")}>
+        <WhatsAppLink location="mobile-bar" className={buttonClass("whatsapp", "md", "h-12")}>
           <WhatsAppIcon size={18} />
           WhatsApp
-        </TrackedLink>
+        </WhatsAppLink>
       </div>
 
-      <TrackedLink
-        href={whatsappHref()}
-        event="whatsapp_click"
+      <WhatsAppLink
         location="floating"
         aria-label="Chat on WhatsApp"
         className="fixed right-6 bottom-6 z-40 hidden size-14 items-center justify-center rounded-full bg-whatsapp text-navy shadow-md transition-transform duration-300 ease-out-expo hover:-translate-y-1 md:flex"
       >
         <WhatsAppIcon size={26} />
-      </TrackedLink>
+      </WhatsAppLink>
     </>
   );
 }

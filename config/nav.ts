@@ -30,3 +30,13 @@ export const mainNav: NavEntry[] = [
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" },
 ];
+
+/** Page names used in the WhatsApp pre-fill: "I'm interested in {name}". Home and Contact use the generic message. */
+export const pageNames: Record<string, string> = {
+  "/about": "working with VIR",
+  "/solutions": "your solutions",
+  "/products": "your products",
+  "/services": "Network AMC and support",
+  ...Object.fromEntries(solutions.map((s) => [`/solutions/${s.slug}`, s.name])),
+  ...Object.fromEntries(products.map((p) => [`/products/${p.slug}`, p.name])),
+};

@@ -4,9 +4,9 @@ export type ProcessStep = { title: string; text: string; layer: RackLayer };
 
 export const processSteps: ProcessStep[] = [
   { title: "Assess", text: "We audit load, space, power and cooling on site.", layer: "patch" },
-  { title: "Design", text: "Rack layouts, cabling paths and network plans, drawn to scale.", layer: "switch" },
+  { title: "Design", text: "Rack layouts, cabling and network plans, to scale.", layer: "switch" },
   { title: "Supply", text: "The right hardware, delivered on time.", layer: "server" },
-  { title: "Install", text: "Dedicated teams rack, cable, test and label everything.", layer: "firewall" },
+  { title: "Install", text: "Our own teams rack, cable, test and label it all.", layer: "firewall" },
   { title: "Support", text: "Network AMC and on-call support keep it running.", layer: "ups" },
 ];
 
@@ -33,3 +33,17 @@ export const founderMessage = {
     "We believe in building long-term relationships through quality, integrity and customer satisfaction. At VIR, we don't just deliver technology; we deliver trust and solutions that help businesses grow.",
   ],
 };
+
+export const companyIntro = [
+  { title: "What we do", text: "We design, supply, install and support IT infrastructure, end to end." },
+  { title: "Who we serve", text: "Corporates and enterprises across North India." },
+  { title: "How we work", text: "Our own dedicated teams handle every installation." },
+];
+
+// Drawn from the founder's message: quality, integrity, customer satisfaction and long-term relationships.
+export const values = [
+  { title: "Integrity", text: "Clear advice and honest recommendations." },
+  { title: "Quality", text: "Work done properly, tested and documented." },
+  { title: "Customer satisfaction", text: "We judge success by how your systems run." },
+  { title: "Long-term relationships", text: "We stay with you long after handover." },
+];

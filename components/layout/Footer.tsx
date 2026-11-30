@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import badge from "@/public/brand/client/vir-badge.png";
-import { fullAddress, site, telHref, whatsappHref } from "@/config/site";
+import { fullAddress, site, telHref } from "@/config/site";
+import { WhatsAppLink } from "./PageName";
 import { solutions } from "@/data/solutions";
 import { products } from "@/data/products";
 import { TrackedLink } from "@/components/ui/TrackedLink";
@@ -77,12 +78,12 @@ export function Footer() {
           </div>
           <div className="flex flex-col gap-1">
             <span className="eyebrow text-blue-on-dark">Write</span>
-            <a href={`mailto:${site.email}`} className="w-fit text-white hover:text-blue-on-dark">
+            <TrackedLink href={`mailto:${site.email}`} event="email_click" location="footer" className="w-fit text-white hover:text-blue-on-dark">
               {site.email}
-            </a>
-            <TrackedLink href={whatsappHref()} event="whatsapp_click" location="footer" className="w-fit text-white hover:text-blue-on-dark">
-              WhatsApp
             </TrackedLink>
+            <WhatsAppLink location="footer" className="w-fit text-white hover:text-blue-on-dark">
+              WhatsApp
+            </WhatsAppLink>
           </div>
           <div className="flex flex-col gap-1 lg:col-span-2">
             <span className="eyebrow text-blue-on-dark">Visit</span>

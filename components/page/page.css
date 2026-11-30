@@ -1,0 +1,53 @@
+.page-hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  border-radius: var(--radius-panel);
+  outline: 1px solid var(--hairline-on-dark);
+  outline-offset: -1px;
+}
+
+/* Height-led on desktop so the hero, CTA included, fits a 1536×730 viewport. */
+@media (min-width: 1024px) {
+  .page-hero-media {
+    width: auto;
+    max-width: 100%;
+    height: min(calc(100svh - var(--strip-h) - var(--header-h) - 140px), 540px);
+    margin-inline: auto;
+  }
+}
+
+/* FAQ accordion: native <details>, height eased where the browser supports animating to auto. */
+:root {
+  interpolate-size: allow-keywords;
+}
+.faq summary {
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--dur-base) var(--ease-out),
+    content-visibility var(--dur-base) allow-discrete;
+}
+.faq[open]::details-content {
+  block-size: auto;
+}
+.faq-icon::after {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.faq[open] .faq-icon::after {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq::details-content,
+  .faq-icon::after {
+    transition: none;
+  }
+}

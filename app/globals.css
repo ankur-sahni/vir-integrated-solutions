@@ -20,6 +20,10 @@
   --text-display: clamp(3rem, 2.5385rem + 2.0513vw, 5rem);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.02em;
+  /* Inner-page h1: one step below display so longer page titles hold to two lines on phones. */
+  --text-title: clamp(2.125rem, 1.75rem + 1.6vw, 4rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.02em;
   --text-h2: clamp(2rem, 1.7692rem + 1.0256vw, 3rem);
   --text-h2--line-height: 1.1;
   --text-h2--letter-spacing: -0.02em;

@@ -10,7 +10,7 @@ export const solutions: Solution[] = [
     headline: "Data centres, planned to last.",
     summary: "Racks, servers, storage and cabling, built end to end.",
     capabilities: [
-      { title: "Site assessment", text: "Load, space, cooling and power audited before a single rack is ordered." },
+      { title: "Site assessment", text: "Load, power and cooling audited before any rack is ordered." },
       { title: "Rack and layout design", text: "Hot and cold aisles, rack elevations and cable paths drawn to scale." },
       { title: "Servers and storage", text: "Compute, NAS and SAN sized to your workloads and growth." },
       { title: "Structured cabling", text: "Copper and fibre backbones, labelled, tested and documented." },
@@ -40,7 +40,7 @@ export const solutions: Solution[] = [
     headline: "Networks that stay up.",
     summary: "Switching, Wi-Fi and firewalls built for uptime.",
     capabilities: [
-      { title: "LAN design", text: "Core, distribution and access layers sized for today and the next expansion." },
+      { title: "LAN design", text: "Core, distribution and access layers sized for growth." },
       { title: "Enterprise Wi-Fi", text: "Site surveys and managed access points for full, roaming coverage." },
       { title: "Next-generation firewalls", text: "Perimeter security with application control, VPN and web filtering." },
       { title: "Segmentation and VLANs", text: "Guest, staff and device traffic kept apart by design." },
@@ -68,7 +68,7 @@ export const solutions: Solution[] = [
     shortName: "Surveillance & Access",
     eyebrow: "Surveillance and access",
     headline: "See, secure, connect.",
-    summary: "CCTV, biometric access and IP PBX for safer, connected sites.",
+    summary: "CCTV, biometrics and IP PBX for safer sites.",
     capabilities: [
       { title: "IP CCTV systems", text: "Cameras, NVRs and storage sized for the coverage and retention you need." },
       { title: "Remote monitoring", text: "Live and recorded footage on desktop and mobile, securely." },
@@ -127,7 +127,7 @@ export const solutions: Solution[] = [
     name: "Software Development",
     shortName: "Software",
     eyebrow: "Web and app development",
-    headline: "Software that fits your business.",
+    headline: "Software, built to fit.",
     summary: "Websites and business apps, built for web and mobile.",
     capabilities: [
       { title: "Business websites", text: "Fast, search-friendly websites that turn visitors into enquiries." },

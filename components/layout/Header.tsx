@@ -4,10 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { NavEntry } from "@/config/nav";
-import { whatsappHref } from "@/config/site";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
-import { TrackedLink } from "@/components/ui/TrackedLink";
+import { WhatsAppLink } from "./PageName";
 import { buttonClass } from "@/components/ui/button";
 import { ChevronDownIcon, ArrowRightIcon, WhatsAppIcon } from "@/components/ui/icons";
 
@@ -112,15 +111,10 @@ export function Header({ nav }: { nav: NavEntry[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <TrackedLink
-            href={whatsappHref()}
-            event="whatsapp_click"
-            location="header"
-            className={buttonClass("whatsapp", "md", "max-md:hidden")}
-          >
+          <WhatsAppLink location="header" className={buttonClass("whatsapp", "md", "max-md:hidden")}>
             <WhatsAppIcon size={18} />
             WhatsApp
-          </TrackedLink>
+          </WhatsAppLink>
           <MobileMenu tone={tone} nav={nav} />
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { FieldErrors } from "@/lib/enquiry";
 import { trackLead } from "@/lib/analytics";
 import { site, whatsappHref } from "@/config/site";
@@ -9,13 +9,25 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-type Props = { options: string[]; defaultRequirement?: string; pageName: string };
+type Props = {
+  options: string[];
+  defaultRequirement?: string;
+  pageName: string;
+  /** Maps `?for=` keys to Requirement options, so links from other pages arrive pre-selected. */
+  presets?: Record<string, string>;
+};
 
-export function ContactForm({ options, defaultRequirement = "", pageName }: Props) {
+export function ContactForm({ options, defaultRequirement = "", pageName, presets }: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const startedAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get("for");
+    const select = formRef.current?.elements.namedItem("requirement");
+    if (key && presets?.[key] && select instanceof HTMLSelectElement) select.value = presets[key];
+  }, [presets]);
 
   // The validator (zod) loads when someone starts filling the form, keeping it out of first load.
   const loadValidator = () => import("@/lib/enquiry");

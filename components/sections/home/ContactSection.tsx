@@ -5,7 +5,23 @@ import { TrackedLink } from "@/components/ui/TrackedLink";
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { ContactForm } from "@/components/forms/ContactForm";
 
-export function ContactSection({ pageName = "your services", defaultRequirement }: { pageName?: string; defaultRequirement?: string }) {
+type Props = {
+  pageName?: string;
+  defaultRequirement?: string;
+  presets?: Record<string, string>;
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+};
+
+export function ContactSection({
+  pageName = "your services",
+  defaultRequirement,
+  presets,
+  eyebrow = "Contact",
+  title = "Let's plan your setup.",
+  intro = "Tell us what you need. We reply within one business day.",
+}: Props) {
   const row = "flex items-start gap-4 py-5 border-t border-[var(--hairline)]";
   const icon = "mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-control bg-white text-blue shadow-sm";
   return (
@@ -13,11 +29,11 @@ export function ContactSection({ pageName = "your services", defaultRequirement 
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
           <p className="eyebrow text-blue" data-reveal>
-            Contact
+            {eyebrow}
           </p>
-          <RevealText id="contact-title" text="Let's plan your setup." className="mt-4 text-h2 text-navy" />
+          <RevealText id="contact-title" text={title} className="mt-4 text-h2 text-navy" />
           <p className="mt-5 max-w-[44ch] text-navy/72" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-            Tell us what you need. We reply within one business day.
+            {intro}
           </p>
 
           <ul className="mt-10" data-reveal style={{ "--i": 2 } as React.CSSProperties}>
@@ -51,9 +67,9 @@ export function ContactSection({ pageName = "your services", defaultRequirement 
               </span>
               <div className="flex flex-col">
                 <span className="text-small text-navy/60">Email</span>
-                <a href={`mailto:${site.email}`} className="w-fit font-medium text-navy hover:text-blue">
+                <TrackedLink href={`mailto:${site.email}`} event="email_click" location="contact" className="w-fit font-medium text-navy hover:text-blue">
                   {site.email}
-                </a>
+                </TrackedLink>
               </div>
             </li>
             <li className={`${row} border-b`}>
@@ -69,7 +85,7 @@ export function ContactSection({ pageName = "your services", defaultRequirement 
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-          <ContactForm options={requirementOptions} defaultRequirement={defaultRequirement} pageName={pageName} />
+          <ContactForm options={requirementOptions} defaultRequirement={defaultRequirement} pageName={pageName} presets={presets} />
         </div>
       </div>
     </section>

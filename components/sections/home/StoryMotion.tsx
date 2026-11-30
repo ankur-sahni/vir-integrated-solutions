@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { processSteps } from "@/data/process";
 
 const LAYERS = processSteps.map((s) => s.layer);
@@ -8,7 +8,8 @@ const PIN_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preferenc
 
 /** Pins the story on desktop and slides each rack layer in as its step comes up. Below 1024px the section stays static. */
 export function StoryMotion({ targetId }: { targetId: string }) {
-  useEffect(() => {
+  // Layout effect so the pin spacer GSAP wraps around the section is removed before React detaches it on navigation.
+  useLayoutEffect(() => {
     const section = document.getElementById(targetId);
     if (!section || !window.matchMedia(PIN_QUERY).matches) return;
 

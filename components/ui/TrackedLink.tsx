@@ -3,14 +3,14 @@
 import type { AnchorHTMLAttributes } from "react";
 import { trackLead, type LeadEvent } from "@/lib/analytics";
 
-type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
+export type TrackedLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
   event: LeadEvent;
   location: string;
 };
 
-/** Outbound lead link (tel:, wa.me) that records an analytics event. */
-export function TrackedLink({ event, location, onClick, ...props }: Props) {
+/** Outbound lead link (tel:, wa.me, mailto:) that records an analytics event. */
+export function TrackedLink({ event, location, onClick, ...props }: TrackedLinkProps) {
   const external = props.href.startsWith("http");
   return (
     <a

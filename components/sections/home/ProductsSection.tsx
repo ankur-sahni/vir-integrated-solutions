@@ -31,6 +31,7 @@ export function ProductsSection() {
                 title={p.name}
                 text={p.summary}
                 media={p.cardImage}
+                morph={p.slug}
                 index={i % 4}
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 86vw"
                 className="h-full"

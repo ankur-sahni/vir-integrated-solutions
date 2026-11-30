@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { NavEntry } from "@/config/nav";
-import { site, telHref, whatsappHref } from "@/config/site";
+import { site, telHref } from "@/config/site";
 import { Logo } from "./Logo";
+import { WhatsAppLink } from "./PageName";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { buttonClass } from "@/components/ui/button";
 import { ChevronDownIcon, CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
@@ -156,10 +157,10 @@ export function MobileMenu({ tone, nav }: { tone: "light" | "dark"; nav: NavEntr
                 <PhoneIcon size={18} />
                 Call now
               </TrackedLink>
-              <TrackedLink href={whatsappHref()} event="whatsapp_click" location="mobile-menu" className={buttonClass("whatsapp", "lg")}>
+              <WhatsAppLink location="mobile-menu" className={buttonClass("whatsapp", "lg")}>
                 <WhatsAppIcon size={18} />
                 WhatsApp
-              </TrackedLink>
+              </WhatsAppLink>
             </div>
           </div>,
           document.body,

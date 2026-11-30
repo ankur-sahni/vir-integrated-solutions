@@ -4,7 +4,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/config/site";
 import { InvocationStrip } from "@/components/layout/InvocationStrip";
 import { Header } from "@/components/layout/Header";
-import { mainNav } from "@/config/nav";
+import { mainNav, pageNames } from "@/config/nav";
+import { PageNameProvider } from "@/components/layout/PageName";
 import { Footer } from "@/components/layout/Footer";
 import { ContactDock } from "@/components/layout/ContactDock";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -43,10 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <InvocationStrip />
-        <Header nav={mainNav} />
-        <main id="main">{children}</main>
-        <Footer />
-        <ContactDock />
+        <PageNameProvider names={pageNames}>
+          <Header nav={mainNav} />
+          <main id="main">{children}</main>
+          <Footer />
+          <ContactDock />
+        </PageNameProvider>
         <SmoothScroll />
         <MotionRuntime />
         <Analytics />
