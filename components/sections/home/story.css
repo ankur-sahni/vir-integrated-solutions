@@ -1,0 +1,63 @@
+.story-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--white) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--white) 4%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 70% at 70% 50%, black 20%, transparent 80%);
+}
+
+.story-glow {
+  opacity: 0.8;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.story-led {
+  fill: var(--blue-on-dark);
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.story-fill {
+  transform: scaleY(1);
+}
+
+/* Pinned mode (desktop): steps dim until active, the track fills with progress, LEDs wait for the end. */
+.story[data-pinned] .story-fill {
+  transform: scaleY(var(--p, 0));
+}
+/* 0.65 keeps dimmed step text above WCAG AA on navy. */
+.story[data-pinned] .story-step {
+  opacity: 0.65;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.story[data-pinned] .story-dot {
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+.story[data-pinned][data-step="0"] [data-step-item="0"],
+.story[data-pinned][data-step="1"] [data-step-item="1"],
+.story[data-pinned][data-step="2"] [data-step-item="2"],
+.story[data-pinned][data-step="3"] [data-step-item="3"],
+.story[data-pinned][data-step="4"] [data-step-item="4"] {
+  opacity: 1;
+}
+.story[data-pinned][data-step="0"] [data-step-item="0"] .story-dot,
+.story[data-pinned][data-step="1"] [data-step-item="1"] .story-dot,
+.story[data-pinned][data-step="2"] [data-step-item="2"] .story-dot,
+.story[data-pinned][data-step="3"] [data-step-item="3"] .story-dot,
+.story[data-pinned][data-step="4"] [data-step-item="4"] .story-dot {
+  background-color: var(--blue-on-dark);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 30%, transparent);
+}
+.story[data-pinned] .story-led {
+  opacity: 0.15;
+}
+.story[data-pinned] .story-glow {
+  opacity: 0.25;
+}
+.story[data-pinned][data-powered] .story-led {
+  opacity: 1;
+}
+.story[data-pinned][data-powered] .story-glow {
+  opacity: 1;
+}

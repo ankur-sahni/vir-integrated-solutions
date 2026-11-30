@@ -1,40 +1,156 @@
-export type SolutionSlug =
-  | "data-centre-it-infrastructure"
-  | "network-cyber-security"
-  | "surveillance-access-communication"
-  | "power-electrical-infrastructure"
-  | "software-development";
+import type { Solution } from "@/types/content";
 
-export type SolutionNav = {
-  slug: SolutionSlug;
-  name: string;
-  summary: string;
-};
-
-export const solutions: SolutionNav[] = [
+// TODO: verify FAQ answers with client before launch.
+export const solutions: Solution[] = [
   {
     slug: "data-centre-it-infrastructure",
     name: "Data Centre & IT Infrastructure",
-    summary: "Racks, servers, storage and cabling, planned and built end to end.",
+    shortName: "Data Centre",
+    eyebrow: "Data centre",
+    headline: "Data centres, planned to last.",
+    summary: "Racks, servers, storage and cabling, built end to end.",
+    capabilities: [
+      { title: "Site assessment", text: "Load, space, cooling and power audited before a single rack is ordered." },
+      { title: "Rack and layout design", text: "Hot and cold aisles, rack elevations and cable paths drawn to scale." },
+      { title: "Servers and storage", text: "Compute, NAS and SAN sized to your workloads and growth." },
+      { title: "Structured cabling", text: "Copper and fibre backbones, labelled, tested and documented." },
+      { title: "Power and cooling", text: "Online UPS, PDUs, earthing and precision cooling for critical loads." },
+      { title: "Handover and documentation", text: "As-built drawings, port maps and asset lists for your team." },
+    ],
+    relatedProducts: ["servers", "smart-racks", "network-switches", "online-ups", "computing"],
+    faqs: [
+      { q: "Can you build a server room inside an existing office?", a: "Yes. We assess space, power and cooling first, then design a room that fits your load and growth." },
+      { q: "Do you handle cabling as well as hardware?", a: "Yes. We supply and install structured copper and fibre cabling, tested and labelled." },
+      { q: "Which areas do you cover?", a: "We work with corporates and enterprises across North India, with dedicated installation teams." },
+      { q: "Can you take over an existing data centre?", a: "Yes. We audit what is in place, document it and plan upgrades without disrupting operations." },
+    ],
+    heroImage: "solution-data-centre",
+    cardImage: "solution-data-centre",
+    seo: {
+      title: "Data Centre Setup in Chandigarh & Mohali",
+      description: "Data centre and server room setup in Chandigarh, Mohali and North India: racks, servers, cabling, UPS and cooling, planned and installed end to end.",
+      keywords: ["data centre setup Chandigarh", "data centre solutions Mohali", "server room setup Punjab"],
+    },
   },
   {
     slug: "network-cyber-security",
     name: "Network & Cyber Security",
-    summary: "Switching, Wi-Fi and firewalls designed for uptime and control.",
+    shortName: "Network & Security",
+    eyebrow: "Network and security",
+    headline: "Networks that stay up.",
+    summary: "Switching, Wi-Fi and firewalls built for uptime.",
+    capabilities: [
+      { title: "LAN design", text: "Core, distribution and access layers sized for today and the next expansion." },
+      { title: "Enterprise Wi-Fi", text: "Site surveys and managed access points for full, roaming coverage." },
+      { title: "Next-generation firewalls", text: "Perimeter security with application control, VPN and web filtering." },
+      { title: "Segmentation and VLANs", text: "Guest, staff and device traffic kept apart by design." },
+      { title: "Secure remote access", text: "Site-to-site and user VPNs for branches and remote teams." },
+      { title: "Network AMC", text: "Scheduled health checks, firmware updates and on-call support." },
+    ],
+    relatedProducts: ["network-switches", "firewalls", "routers", "wireless-access-points"],
+    faqs: [
+      { q: "Do you configure firewalls or only supply them?", a: "Both. We supply, configure and document firewall policies, VPNs and filtering." },
+      { q: "Can you fix poor Wi-Fi coverage?", a: "Yes. We survey the site and place managed access points for consistent coverage." },
+      { q: "Do you offer network AMC?", a: "Yes. Our AMC covers preventive checks, updates and support for your network." },
+      { q: "Can you connect multiple branches?", a: "Yes. We set up routers and site-to-site VPNs so branches share one secure network." },
+    ],
+    heroImage: "solution-network",
+    cardImage: "solution-network",
+    seo: {
+      title: "Network & Cyber Security Solutions in Mohali",
+      description: "Network design, enterprise Wi-Fi and next-generation firewalls for businesses in Mohali, Chandigarh and North India, with network AMC.",
+      keywords: ["network security solutions Mohali", "firewall dealer Chandigarh", "enterprise Wi-Fi Punjab"],
+    },
   },
   {
     slug: "surveillance-access-communication",
     name: "Surveillance, Access & Communication",
+    shortName: "Surveillance & Access",
+    eyebrow: "Surveillance and access",
+    headline: "See, secure, connect.",
     summary: "CCTV, biometric access and IP PBX for safer, connected sites.",
+    capabilities: [
+      { title: "IP CCTV systems", text: "Cameras, NVRs and storage sized for the coverage and retention you need." },
+      { title: "Remote monitoring", text: "Live and recorded footage on desktop and mobile, securely." },
+      { title: "Biometric attendance", text: "Face and fingerprint terminals linked to attendance reports." },
+      { title: "Door access control", text: "Card and biometric locks with role-based entry and logs." },
+      { title: "IP PBX telephony", text: "Extensions, IVR and call routing over your data network." },
+      { title: "Integration", text: "Cameras, access and phones on one well-planned network." },
+    ],
+    relatedProducts: ["cctv-surveillance", "biometric-access-control", "ip-pbx"],
+    faqs: [
+      { q: "How long is CCTV footage stored?", a: "That depends on cameras, resolution and storage. We size NVR storage to your required retention." },
+      { q: "Can I view cameras on my phone?", a: "Yes. We set up secure remote viewing on desktop and mobile." },
+      { q: "Can biometric attendance export to payroll?", a: "Most terminals export attendance reports that payroll software can import." },
+      { q: "Will IP PBX work with our existing phone lines?", a: "Usually yes, through gateways or SIP trunks. We check your lines first." },
+    ],
+    heroImage: "solution-surveillance",
+    cardImage: "solution-surveillance",
+    seo: {
+      title: "CCTV, Biometric & IP PBX Installation in Mohali",
+      description: "CCTV installation, biometric attendance, door access control and IP PBX for offices and sites in Mohali, Chandigarh and North India.",
+      keywords: ["CCTV installation Mohali", "biometric attendance system Chandigarh", "IP PBX Punjab"],
+    },
   },
   {
     slug: "power-electrical-infrastructure",
     name: "Power & Electrical Infrastructure",
+    shortName: "Power & Electrical",
+    eyebrow: "Power and electrical",
+    headline: "Clean power, zero surprises.",
     summary: "Online UPS, smart racks and clean power for critical loads.",
+    capabilities: [
+      { title: "Online UPS", text: "Double-conversion UPS sized to your load and backup time." },
+      { title: "Smart racks", text: "Racks with built-in cooling, power distribution and monitoring." },
+      { title: "Electrical panels", text: "Distribution panels planned for IT and critical loads." },
+      { title: "Earthing", text: "Dedicated earthing to protect equipment and data." },
+      { title: "Precision cooling", text: "Cooling matched to the heat load of servers and network gear." },
+      { title: "Power cabling", text: "Neat, rated power runs to every rack and device." },
+    ],
+    relatedProducts: ["online-ups", "smart-racks", "servers"],
+    faqs: [
+      { q: "How do I choose UPS capacity?", a: "We total your connected load, add headroom and size battery backup to your required runtime." },
+      { q: "What is a smart rack?", a: "A rack with built-in cooling, power distribution and monitoring, ideal where there is no server room." },
+      { q: "Why does earthing matter for IT?", a: "Proper earthing protects equipment from surges and reduces faults and data errors." },
+      { q: "Do you service UPS systems?", a: "Yes. We offer maintenance and battery health checks for the systems we install." },
+    ],
+    heroImage: "solution-power",
+    cardImage: "solution-power",
+    seo: {
+      title: "Online UPS & Smart Racks in Mohali, Punjab",
+      description: "Online UPS, smart racks, electrical panels, earthing and precision cooling for IT and critical loads across Mohali, Chandigarh and Punjab.",
+      keywords: ["online UPS dealer Mohali", "server rack supplier Punjab", "smart rack Chandigarh"],
+    },
   },
   {
     slug: "software-development",
     name: "Software Development",
+    shortName: "Software",
+    eyebrow: "Web and app development",
+    headline: "Software that fits your business.",
     summary: "Websites and business apps, built for web and mobile.",
+    capabilities: [
+      { title: "Business websites", text: "Fast, search-friendly websites that turn visitors into enquiries." },
+      { title: "Web applications", text: "Dashboards, portals and internal tools built around your workflow." },
+      { title: "Mobile apps", text: "Android and iOS apps for customers, field teams and staff." },
+      { title: "Integrations", text: "Connect forms, CRMs, payment and messaging to your systems." },
+      { title: "Hosting and support", text: "Deployment, monitoring and updates after launch." },
+    ],
+    relatedProducts: ["computing", "servers"],
+    // TODO: confirm software scope with client (websites, apps, custom software; in-house or partner).
+    faqs: [
+      { q: "Do you build both websites and mobile apps?", a: "Yes. We build business websites, web applications and mobile apps." },
+      { q: "Can you connect a website to our existing systems?", a: "Yes. We integrate forms, CRMs, payments and messaging where your systems allow it." },
+      { q: "Do you provide support after launch?", a: "Yes. We offer hosting, monitoring and update support after launch." },
+    ],
+    heroImage: "solution-software",
+    cardImage: "solution-software",
+    seo: {
+      title: "Web & App Development Company in Mohali",
+      description: "Websites, web applications and mobile apps for businesses in Mohali, Chandigarh and North India, with integration and support after launch.",
+      keywords: ["web and app development company Mohali", "website development Chandigarh", "mobile app development Punjab"],
+    },
   },
 ];
+
+export const solutionBySlug = (slug: string) => solutions.find((s) => s.slug === slug);

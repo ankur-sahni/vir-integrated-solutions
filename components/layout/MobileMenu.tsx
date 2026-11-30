@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { mainNav } from "@/config/nav";
+import type { NavEntry } from "@/config/nav";
 import { site, telHref, whatsappHref } from "@/config/site";
 import { Logo } from "./Logo";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { buttonClass } from "@/components/ui/button";
 import { ChevronDownIcon, CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 
-export function MobileMenu({ tone }: { tone: "light" | "dark" }) {
+export function MobileMenu({ tone, nav }: { tone: "light" | "dark"; nav: NavEntry[] }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -96,7 +96,7 @@ export function MobileMenu({ tone }: { tone: "light" | "dark" }) {
 
             <nav aria-label="Mobile" className="container-x flex-1 pt-4 pb-8">
               <ul className="divide-y divide-[var(--hairline)]">
-                {mainNav.map((item, i) => (
+                {nav.map((item, i) => (
                   <li key={item.label} className="mobile-menu-item" style={{ "--i": i } as React.CSSProperties}>
                     {item.menu ? (
                       <>

@@ -4,9 +4,12 @@ import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/config/site";
 import { InvocationStrip } from "@/components/layout/InvocationStrip";
 import { Header } from "@/components/layout/Header";
+import { mainNav } from "@/config/nav";
 import { Footer } from "@/components/layout/Footer";
 import { ContactDock } from "@/components/layout/ContactDock";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { MotionRuntime } from "@/components/motion/MotionRuntime";
+import { DeviceArtDefs } from "@/components/art/DeviceArt";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
@@ -26,8 +29,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
+    <html lang="en" className={`${inter.variable} ${sora.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Marks JS as available before first paint so reveal states never flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">
+        <DeviceArtDefs />
         <a
           href="#main"
           className="sr-only z-[70] rounded-control bg-white px-4 py-3 font-medium text-navy shadow-md focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -35,11 +43,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <InvocationStrip />
-        <Header />
+        <Header nav={mainNav} />
         <main id="main">{children}</main>
         <Footer />
         <ContactDock />
         <SmoothScroll />
+        <MotionRuntime />
         <Analytics />
       </body>
     </html>

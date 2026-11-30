@@ -1,0 +1,77 @@
+/* Device illustration paint: all colours come from tokens. */
+.device-art .da-edge {
+  stroke: color-mix(in srgb, var(--white) 16%, transparent);
+  stroke-width: 1;
+}
+.device-art .da-port {
+  fill: var(--navy);
+  fill-opacity: 0.85;
+}
+.device-art .da-unit {
+  fill: color-mix(in srgb, var(--white) 8%, transparent);
+}
+.device-art .da-dim {
+  fill: color-mix(in srgb, var(--white) 22%, transparent);
+}
+.device-art .da-code {
+  fill: var(--blue-on-dark);
+  fill-opacity: 0.75;
+}
+.device-art .da-accent {
+  fill: var(--blue-on-dark);
+  fill-opacity: 0.6;
+}
+.device-art .da-led {
+  fill: var(--blue-on-dark);
+}
+.device-art .da-screen {
+  fill: var(--blue);
+  fill-opacity: 0.9;
+}
+.device-art .da-screen-fill {
+  fill: color-mix(in srgb, var(--navy) 70%, var(--blue));
+}
+.device-art .da-glass {
+  fill: color-mix(in srgb, var(--white) 6%, transparent);
+  stroke: color-mix(in srgb, var(--white) 18%, transparent);
+}
+.device-art .da-glint {
+  stroke: color-mix(in srgb, var(--white) 16%, transparent);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.device-art .da-glint-dot {
+  fill: color-mix(in srgb, var(--white) 55%, transparent);
+}
+.device-art .da-lens {
+  fill: var(--navy);
+  stroke: var(--blue-on-dark);
+  stroke-width: 2;
+}
+.device-art .da-ring {
+  fill: none;
+  stroke: var(--blue-on-dark);
+  stroke-width: 2.5;
+}
+.device-art .da-ring-thin {
+  fill: none;
+  stroke: color-mix(in srgb, var(--white) 30%, transparent);
+  stroke-width: 1;
+}
+.device-art .da-wave,
+.device-art .da-ink {
+  fill: none;
+  stroke: var(--blue-on-dark);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.device-art .da-antenna {
+  fill: none;
+  stroke: color-mix(in srgb, var(--white) 28%, transparent);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.device-art .da-shadow {
+  fill: var(--navy);
+  opacity: 0.55;
+}

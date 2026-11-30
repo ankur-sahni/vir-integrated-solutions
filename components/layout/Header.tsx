@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { mainNav, type NavEntry } from "@/config/nav";
+import type { NavEntry } from "@/config/nav";
 import { whatsappHref } from "@/config/site";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
@@ -13,7 +13,7 @@ import { ChevronDownIcon, ArrowRightIcon, WhatsAppIcon } from "@/components/ui/i
 
 const CLOSE_DELAY = 140;
 
-export function Header() {
+export function Header({ nav }: { nav: NavEntry[] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -72,7 +72,7 @@ export function Header() {
 
         <nav ref={navRef} aria-label="Main" className="hidden h-full lg:block">
           <ul className="flex h-full items-center gap-1">
-            {mainNav.map((item) => (
+            {nav.map((item) => (
               <li
                 key={item.label}
                 className="relative flex h-full items-center"
@@ -121,7 +121,7 @@ export function Header() {
             <WhatsAppIcon size={18} />
             WhatsApp
           </TrackedLink>
-          <MobileMenu tone={tone} />
+          <MobileMenu tone={tone} nav={nav} />
         </div>
       </div>
     </header>

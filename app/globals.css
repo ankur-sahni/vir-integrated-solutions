@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/motion.css";
+@import "../styles/card.css";
+@import "../styles/art.css";
 
 @theme inline {
   --color-navy: var(--navy);
@@ -64,6 +67,10 @@
     font-weight: 600;
     letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {

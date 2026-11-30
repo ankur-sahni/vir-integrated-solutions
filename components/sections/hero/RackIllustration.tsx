@@ -1,4 +1,3 @@
-
 type Unit = { kind: "patch" | "switch" | "blank" | "firewall" | "server" | "ups"; u: number };
 
 const UNITS: Unit[] = [
@@ -31,23 +30,29 @@ const LAYOUT = UNITS.reduce<{ unit: Unit; top: number; h: number }[]>((acc, unit
   return [...acc, { unit, top, h: unit.u * U }];
 }, []);
 
-function buildUnits() {
+type Variant = "hero" | "story";
+
+function buildUnits(variant: Variant) {
   let led = 0;
   return LAYOUT.map(({ unit, top, h }, index) => (
-    <g key={index}>
+    <g key={index} data-layer={unit.kind === "blank" ? undefined : unit.kind}>
       <rect x={X0} y={top} width={W} height={h} rx={3} fill="url(#unit-face)" />
       <rect x={X0} y={top} width={W} height={h} rx={3} fill="none" style={{ stroke: "var(--white)", strokeOpacity: 0.08 }} />
-      {renderUnit(unit, top, h, () => led++)}
+      {renderUnit(unit, top, h, () => led++, variant)}
     </g>
   ));
 }
 
 // Static markup, so build it once rather than per render.
-const UNIT_MARKUP = buildUnits();
+const UNIT_MARKUP = { hero: buildUnits("hero"), story: buildUnits("story") };
 
-/** Front-and-side view of a populated rack. Stands in for the 3D render until the client's images arrive. */
-export function RackIllustration({ className = "" }: { className?: string }) {
-  const units = UNIT_MARKUP;
+/**
+ * Front-and-side view of a populated rack. Stands in for the 3D render until the client's images arrive.
+ * "story" tags each unit with data-layer so the data-centre story can slide layers in.
+ */
+export function RackIllustration({ className = "", variant = "hero" }: { className?: string; variant?: Variant }) {
+  const units = UNIT_MARKUP[variant];
+  const hero = variant === "hero";
 
   return (
     <svg viewBox="0 0 520 660" className={className} role="img" aria-label="Server rack populated with network, security, compute and power equipment">
@@ -82,7 +87,7 @@ export function RackIllustration({ className = "" }: { className?: string }) {
         </clipPath>
       </defs>
 
-      <ellipse cx="270" cy="360" rx="250" ry="300" fill="url(#rack-glow)" className="hero-glow" />
+      <ellipse cx="270" cy="360" rx="250" ry="300" fill="url(#rack-glow)" className={hero ? "hero-glow" : "story-glow"} />
       <ellipse cx="250" cy="640" rx="200" ry="14" style={{ fill: "var(--navy)", opacity: 0.6 }} />
 
       {/* Side and top faces give the rack depth. */}
@@ -108,14 +113,16 @@ export function RackIllustration({ className = "" }: { className?: string }) {
 
       <g>{units}</g>
 
-      <g clipPath="url(#front-clip)">
-        <rect x="-140" y="40" width="140" height="620" fill="url(#sweep)" className="hero-sweep" transform="skewX(-14)" />
-      </g>
+      {hero && (
+        <g clipPath="url(#front-clip)">
+          <rect x="-140" y="40" width="140" height="620" fill="url(#sweep)" className="hero-sweep" transform="skewX(-14)" />
+        </g>
+      )}
     </svg>
   );
 }
 
-function renderUnit(unit: Unit, top: number, h: number, nextLed: () => number) {
+function renderUnit(unit: Unit, top: number, h: number, nextLed: () => number, variant: Variant) {
   const cy = top + h / 2;
   const leds = (positions: number[], y = cy, live = false) =>
     positions.map((x) => {
@@ -126,7 +133,7 @@ function renderUnit(unit: Unit, top: number, h: number, nextLed: () => number) {
           cx={x}
           cy={y}
           r={2.4}
-          className={`hero-led ${live ? "hero-led-live" : ""}`}
+          className={variant === "story" ? "story-led" : `hero-led ${live ? "hero-led-live" : ""}`}
           style={{ "--i": i } as React.CSSProperties}
         />
       );

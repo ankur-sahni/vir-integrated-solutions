@@ -1,0 +1,111 @@
+/* Scroll reveals. Hidden states apply only when JS is running (html.js), so content stays readable without it. */
+[data-reveal] {
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+html.js [data-reveal]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(var(--reveal-travel));
+}
+
+.reveal-words .w {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.reveal-words .w > span {
+  display: inline-block;
+  transition: transform 900ms var(--ease-out);
+  transition-delay: calc(var(--wi, 0) * 60ms);
+}
+html.js .reveal-words:not([data-in]) .w > span {
+  transform: translateY(108%);
+}
+
+/* 4S signal: a pulse travels along the hairline and lights each node in turn. */
+.signal-pulse {
+  opacity: 0;
+}
+[data-in] .signal-pulse {
+  animation: signal-x 1600ms var(--ease-in-out) 200ms both;
+}
+[data-in] .signal-node {
+  animation: node-on 500ms var(--ease-out) both;
+  animation-delay: calc(200ms + var(--i) * 400ms);
+}
+@media (max-width: 1023px) {
+  [data-in] .signal-pulse {
+    animation-name: signal-y;
+  }
+}
+@keyframes signal-x {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--signal-run, 0px));
+  }
+}
+@keyframes signal-y {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(var(--signal-run, 0px));
+  }
+}
+@keyframes node-on {
+  from {
+    background-color: var(--white);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  40% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--blue) 22%, transparent);
+  }
+  to {
+    background-color: var(--blue);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 14%, transparent);
+  }
+}
+
+/* Marquee */
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal]:not([data-in]) {
+    opacity: 1;
+    transform: none;
+  }
+  html.js .reveal-words:not([data-in]) .w > span {
+    transform: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
