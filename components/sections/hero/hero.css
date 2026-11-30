@@ -1,0 +1,182 @@
+/* Hero "power-on": pure CSS so it starts at first paint and never waits on JS. */
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--white) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--white) 4%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, black 30%, transparent 85%);
+}
+
+/* The spotlight reveals a brighter copy of the grid under the cursor. */
+.hero-spotlight {
+  background-image:
+    radial-gradient(circle 280px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--blue) 18%, transparent), transparent 70%),
+    linear-gradient(to right, color-mix(in srgb, var(--blue-on-dark) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--blue-on-dark) 22%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  background-position: 0 0, center top, center top;
+  mask-image: radial-gradient(circle 260px at var(--mx, 50%) var(--my, 50%), black, transparent 75%);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.hero-spotlight-on {
+  opacity: 1;
+}
+
+.hero-trace {
+  fill: none;
+  stroke: var(--blue);
+  stroke-opacity: 0.55;
+  stroke-width: 1.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 900ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+.hero-node {
+  fill: var(--blue-on-dark);
+  opacity: 0;
+  animation: fade 300ms var(--ease-out) forwards;
+  animation-delay: calc(700ms + var(--i) * 60ms);
+}
+
+.hero-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero-line-inner {
+  display: block;
+  animation: rise 900ms var(--ease-out) both;
+}
+
+.hero-line:nth-child(2) .hero-line-inner {
+  animation-delay: 90ms;
+}
+
+.hero-fade-up {
+  animation: fade-up 800ms var(--ease-out) both;
+  animation-delay: calc(250ms + var(--d, 0) * 80ms);
+}
+
+.hero-led {
+  fill: var(--blue-on-dark);
+  opacity: 0.12;
+  animation: led-on 240ms var(--ease-out) forwards;
+  animation-delay: calc(500ms + var(--i) * 32ms);
+}
+
+.hero-led-live {
+  animation:
+    led-on 240ms var(--ease-out) forwards,
+    blink 2.4s 2s ease-in-out infinite;
+  animation-delay: calc(500ms + var(--i) * 32ms), calc(1800ms + var(--i) * 170ms);
+}
+
+.hero-screen {
+  fill: var(--blue);
+  opacity: 0.2;
+  animation: screen-on 500ms var(--ease-out) 1100ms forwards;
+}
+
+.hero-glow {
+  opacity: 0;
+  animation: fade 1400ms var(--ease-out) 300ms forwards;
+}
+
+.hero-sweep {
+  animation: sweep 1100ms var(--ease-in-out) 900ms both;
+}
+
+.hero-stage {
+  perspective: 1400px;
+}
+
+.hero-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-travel));
+  }
+}
+@keyframes led-on {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes screen-on {
+  to {
+    opacity: 0.9;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: skewX(-14deg) translateX(0);
+  }
+  to {
+    transform: skewX(-14deg) translateX(820px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-trace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .hero-node,
+  .hero-glow {
+    animation: none;
+    opacity: 1;
+  }
+  .hero-led,
+  .hero-led-live {
+    animation: none;
+    opacity: 1;
+  }
+  .hero-screen {
+    animation: none;
+    opacity: 0.9;
+  }
+  .hero-line-inner,
+  .hero-fade-up,
+  .hero-sweep {
+    animation: none;
+  }
+  .hero-sweep {
+    opacity: 0;
+  }
+}

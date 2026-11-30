@@ -1,0 +1,17 @@
+# Raw client material (chat, invoice with bank details, originals) stays local
+client-files/
+
+node_modules/
+.next/
+out/
+build/
+coverage/
+.env*
+!.env.example
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+*.pem
+npm-debug.log*
+.DS_Store
+.playwright-mcp/
