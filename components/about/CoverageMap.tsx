@@ -26,9 +26,9 @@ function link(x: number, y: number) {
 }
 
 /** Stylised map: the head office linked to each northern state and territory we serve. */
-export function CoverageMap({ className = "" }: { className?: string }) {
+export function CoverageMap({ className = "", reveal = true }: { className?: string; reveal?: boolean }) {
   return (
-    <svg viewBox="40 110 580 500" className={`coverage-map ${className}`} data-reveal aria-hidden focusable={false}>
+    <svg viewBox="40 110 580 500" className={`coverage-map ${className}`} data-reveal={reveal || undefined} aria-hidden focusable={false}>
       <defs>
         <pattern id="map-dots" width="20" height="20" patternUnits="userSpaceOnUse">
           <circle cx="10" cy="10" r="1.3" className="map-dot" />

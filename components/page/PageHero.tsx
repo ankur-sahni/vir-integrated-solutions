@@ -1,4 +1,4 @@
-import { ViewTransition } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { site, telHref, whatsappHref } from "@/config/site";
 import type { ImageKey } from "@/config/images";
 import { TrackedLink } from "@/components/ui/TrackedLink";
@@ -25,9 +25,12 @@ type Props = {
   morph?: string;
   /** Hide the WhatsApp and Call buttons, e.g. on the privacy policy. */
   actions?: boolean;
+  /** Custom art for the right column when the page has no media, e.g. the coverage map on Contact. */
+  aside?: ReactNode;
 };
 
-export function PageHero({ crumbs, eyebrow, title, text, pageName, media, morph, actions = true }: Props) {
+export function PageHero({ crumbs, eyebrow, title, text, pageName, media, morph, actions = true, aside }: Props) {
+  const split = Boolean(media || aside);
   return (
     <section data-hero aria-labelledby="page-title" className="relative isolate -mt-[var(--header-h)] overflow-clip bg-navy text-white">
       <JsonLd data={breadcrumbSchema(crumbs)} />
@@ -36,11 +39,11 @@ export function PageHero({ crumbs, eyebrow, title, text, pageName, media, morph,
 
       <div
         className={`container-x grid items-center gap-12 pt-[calc(var(--header-h)+32px)] pb-16 lg:grid-cols-12 lg:gap-8 lg:pt-[calc(var(--header-h)+40px)] lg:pb-20 ${
-          media ? "lg:min-h-[min(calc(100svh-var(--strip-h)),760px)]" : ""
+          split ? "lg:min-h-[min(calc(100svh-var(--strip-h)),760px)]" : ""
         }`}
       >
         <ViewTransition enter="page-in" exit="page-out" default="none">
-          <div className={media ? "lg:col-span-6" : "lg:col-span-9"}>
+          <div className={split ? "lg:col-span-6" : "lg:col-span-9"}>
             <div className="hero-fade-up">
               <Breadcrumbs crumbs={crumbs} />
             </div>
@@ -78,6 +81,11 @@ export function PageHero({ crumbs, eyebrow, title, text, pageName, media, morph,
               </div>
             </MediaMorph>
           </HeroPointer>
+        )}
+        {!media && aside && (
+          <div className="mx-auto w-full max-w-[560px] hero-fade-up lg:col-span-6 lg:max-w-none" style={{ "--d": 1 } as React.CSSProperties}>
+            {aside}
+          </div>
         )}
       </div>
     </section>

@@ -56,10 +56,10 @@
 }
 
 /* Links draw out from the head office once the map scrolls into view. */
-html.js .coverage-map:not([data-in]) .map-link {
+html.js .coverage-map[data-reveal]:not([data-in]) .map-link {
   stroke-dashoffset: 1;
 }
-html.js .coverage-map:not([data-in]) .map-node {
+html.js .coverage-map[data-reveal]:not([data-in]) .map-node {
   opacity: 0;
 }
 .map-link {
@@ -85,13 +85,36 @@ html.js .coverage-map:not([data-in]) .map-node {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js .coverage-map:not([data-in]) .map-link {
+  html.js .coverage-map[data-reveal]:not([data-in]) .map-link {
     stroke-dashoffset: 0;
   }
-  html.js .coverage-map:not([data-in]) .map-node {
+  html.js .coverage-map[data-reveal]:not([data-in]) .map-node {
     opacity: 1;
   }
   .coverage-map[data-in] .map-hq-pulse {
     animation: none;
+  }
+}
+
+/* In a page header the map is on screen at load, so it draws with keyframes instead of waiting for a scroll reveal. */
+.coverage-map-hero .map-link {
+  animation: map-draw 1100ms var(--ease-out) both;
+  animation-delay: calc(450ms + var(--i) * 90ms);
+}
+.coverage-map-hero .map-node {
+  animation: map-node-in var(--dur-base) var(--ease-out) both;
+  animation-delay: calc(950ms + var(--i) * 90ms);
+}
+.coverage-map-hero .map-hq-pulse {
+  animation: hq-pulse 2.8s var(--ease-out) 1.4s infinite;
+}
+@keyframes map-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes map-node-in {
+  from {
+    opacity: 0;
   }
 }
