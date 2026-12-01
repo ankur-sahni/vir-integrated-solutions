@@ -21,7 +21,19 @@ function Box({ x, y, w, h, d, children }: { x: number; y: number; w: number; h: 
   );
 }
 
-const Led = ({ x, y, r = 2.4 }: { x: number; y: number; r?: number }) => <circle cx={x} cy={y} r={r} className="da-led" />;
+// Fixed spread from position so a third of the lights flicker, each on its own period, identically on server and client.
+const Led = ({ x, y, r = 2.4 }: { x: number; y: number; r?: number }) => {
+  const seed = Math.round(x * 7 + y * 13);
+  return (
+    <circle
+      cx={x}
+      cy={y}
+      r={r}
+      className={`da-led ${seed % 3 === 0 ? "da-led-busy" : ""}`}
+      style={{ "--n": Math.round(x / 30), "--busy": `${1.2 + (seed % 9) * 0.18}s` } as React.CSSProperties}
+    />
+  );
+};
 
 function row(n: number, fn: (i: number) => ReactNode) {
   return Array.from({ length: n }, (_, i) => fn(i));
@@ -319,7 +331,7 @@ export function DeviceArt({ kind, className = "" }: { kind: ArtKind; className?:
   return (
     <svg viewBox="0 0 400 300" className={`device-art ${className}`} aria-hidden focusable={false}>
       <ellipse cx={200} cy={262} rx={150} ry={12} className="da-shadow" />
-      {scenes[kind]()}
+      <g className="da-body">{scenes[kind]()}</g>
     </svg>
   );
 }
@@ -330,14 +342,27 @@ export function DeviceArtDefs() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable={false}>
       <defs>
         <linearGradient id="da-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--navy) 78%, var(--blue))" }} />
+          <stop offset="1" style={{ stopColor: "var(--navy)" }} />
+        </linearGradient>
+        <linearGradient id="da-top" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--navy) 55%, var(--white))" }} />
+          <stop offset="1" style={{ stopColor: "color-mix(in srgb, var(--navy) 30%, var(--white))" }} />
+        </linearGradient>
+        <linearGradient id="da-side" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--navy) 85%, var(--blue))" }} />
+          <stop offset="1" style={{ stopColor: "color-mix(in srgb, var(--navy) 75%, black)" }} />
+        </linearGradient>
+        {/* Blue-glass variants for devices drawn on navy (page headers). */}
+        <linearGradient id="da-front-dark" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" style={{ stopColor: "var(--blue)", stopOpacity: 0.42 }} />
           <stop offset="1" style={{ stopColor: "var(--blue)", stopOpacity: 0.14 }} />
         </linearGradient>
-        <linearGradient id="da-top" x1="0" y1="1" x2="1" y2="0">
+        <linearGradient id="da-top-dark" x1="0" y1="1" x2="1" y2="0">
           <stop offset="0" style={{ stopColor: "var(--blue)", stopOpacity: 0.6 }} />
           <stop offset="1" style={{ stopColor: "var(--white)", stopOpacity: 0.32 }} />
         </linearGradient>
-        <linearGradient id="da-side" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id="da-side-dark" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" style={{ stopColor: "var(--blue)", stopOpacity: 0.3 }} />
           <stop offset="1" style={{ stopColor: "var(--navy)", stopOpacity: 1 }} />
         </linearGradient>
