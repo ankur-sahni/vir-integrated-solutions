@@ -13,12 +13,12 @@ type Props = {
   enquiryFor?: string;
 };
 
-export function CtaBand({ title = "Let's plan your setup.", pageName, enquiryFor }: Props) {
+export function CtaBand({ title = "Talk to our team.", pageName, enquiryFor }: Props) {
   const enquiryHref = enquiryFor ? `/contact?for=${enquiryFor}` : "/contact";
   return (
-    <section aria-labelledby="cta-title" className="bg-white py-16 lg:py-24">
+    <section aria-labelledby="cta-title" className="bg-white py-12 md:py-16 lg:py-24">
       <div className="container-x">
-        <div className="relative isolate overflow-clip rounded-panel bg-navy px-6 py-14 text-white sm:px-12 lg:px-20 lg:py-20">
+        <div className="relative isolate overflow-clip rounded-panel bg-navy px-6 py-12 text-white sm:px-12 sm:py-14 lg:px-20 lg:py-20">
           <div
             className="absolute -top-1/2 right-[-10%] -z-10 aspect-square w-[70%] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--blue)_32%,transparent),transparent_65%)]"
             aria-hidden

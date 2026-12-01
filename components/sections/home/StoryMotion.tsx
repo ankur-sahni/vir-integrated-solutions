@@ -7,12 +7,15 @@ import { onSmoothScroll } from "@/lib/motion";
 const LAYERS = processSteps.map((s) => s.layer);
 const PIN_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
-/** Holds the story in place on desktop (CSS sticky) and slides each rack layer in as its step comes up. Below 1024px the section stays static. */
+/** Holds the story in place on desktop (CSS sticky) and slides each rack layer in as its step comes up. Below 1024px, or when the story is taller than the window, the section stays static. */
 export function StoryMotion({ targetId }: { targetId: string }) {
   // Layout effect so the scroll trigger is gone before React detaches the section on navigation.
   useLayoutEffect(() => {
     const section = document.getElementById(targetId);
     if (!section || !window.matchMedia(PIN_QUERY).matches) return;
+    // Short windows (or large text) make the story taller than the screen; pinning it there would crop it.
+    const header = document.querySelector("header")?.getBoundingClientRect().height ?? 76;
+    if (section.offsetHeight > window.innerHeight - header + 1) return;
 
     let cancelled = false;
     let revert = () => {};
@@ -22,7 +25,6 @@ export function StoryMotion({ targetId }: { targetId: string }) {
       gsap.registerPlugin(ScrollTrigger);
 
       const ctx = gsap.context(() => {
-        const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 76;
         const tl = gsap.timeline({ defaults: { ease: "power3.out", duration: 1 } });
         LAYERS.forEach((layer, i) => {
           const els = section.querySelectorAll(`[data-layer="${layer}"]`);

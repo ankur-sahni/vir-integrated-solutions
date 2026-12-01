@@ -17,8 +17,8 @@ import { Card } from "@/components/ui/Card";
 export const dynamicParams = false;
 
 // Grid per card count, so no row is left half empty; five cards go 3 + 2 like the home page.
-const RELATED_COLS: Record<number, string> = { 2: "", 4: "lg:grid-cols-4", 5: "lg:grid-cols-6" };
-const FIVE_SPANS = ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3", "sm:col-span-2 lg:col-span-3"];
+const RELATED_COLS: Record<number, string> = { 2: "", 4: "xl:grid-cols-4", 5: "lg:grid-cols-6" };
+const FIVE_SPANS = ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2 lg:col-start-2", "sm:col-span-2 lg:col-span-2"];
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
@@ -59,7 +59,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
       />
 
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="bg-mist py-24 lg:py-32">
+        <section aria-labelledby="related-title" className="bg-mist py-16 md:py-24 lg:py-32">
           <div className="container-x">
             <SectionHeading id="related-title" eyebrow="Products" title="Hardware we supply for this." />
             <ul className={`mt-14 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:gap-6 ${cols}`}>
@@ -72,7 +72,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
                     media={p.cardImage}
                     morph={p.slug}
                     index={i % 4}
-                    wideFrom={related.length === 5 && i === 4 ? "md" : related.length === 2 || (related.length === 5 && i === 3) ? "lg" : undefined}
+                    wideFrom={related.length === 5 && i === 4 ? "md" : related.length === 2 ? "lg" : undefined}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="h-full"
                   />

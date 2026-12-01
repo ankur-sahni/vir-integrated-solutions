@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Marks JS as available before first paint so reveal states never flash. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">
+      <body>
         <DeviceArtDefs />
         <a
           href="#main"

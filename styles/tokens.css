@@ -33,11 +33,11 @@
   --reveal-travel: 24px;
 
   --strip-h: 32px;
-  --header-h: 64px;
+  --header-h: 4rem;
 }
 
 @media (min-width: 1024px) {
   :root {
-    --header-h: 76px;
+    --header-h: 4.75rem;
   }
 }

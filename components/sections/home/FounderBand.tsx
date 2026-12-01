@@ -8,7 +8,7 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 export function FounderBand() {
   const photo = image("founder");
   return (
-    <section aria-labelledby="founder-title" className="relative isolate overflow-clip bg-navy py-24 text-white lg:py-36">
+    <section aria-labelledby="founder-title" className="relative isolate overflow-clip bg-navy py-16 text-white md:py-24 lg:py-32">
       <div
         className="absolute top-1/2 left-[18%] -z-10 size-[640px] -translate-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--blue)_28%,transparent),transparent_65%)]"
         aria-hidden

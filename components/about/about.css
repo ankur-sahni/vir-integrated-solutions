@@ -55,6 +55,19 @@
   fill: color-mix(in srgb, var(--white) 60%, transparent);
 }
 
+/* The map shrinks to about half size on phones, so labels scale up to stay legible. */
+@media (max-width: 639px) {
+  .map-label {
+    font-size: 23px;
+  }
+  .map-label-hq {
+    font-size: 26px;
+  }
+  .map-label-sub {
+    font-size: 19px;
+  }
+}
+
 /* Links draw out from the head office once the map scrolls into view. */
 html.js .coverage-map[data-reveal]:not([data-in]) .map-link {
   stroke-dashoffset: 1;

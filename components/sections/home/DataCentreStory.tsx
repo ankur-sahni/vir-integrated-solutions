@@ -9,7 +9,7 @@ export function DataCentreStory() {
     <div className="story-track">
       <section id="build-story" aria-labelledby="story-title" className="story relative isolate overflow-clip bg-navy text-white">
         <div className="story-grid absolute inset-0 -z-10" aria-hidden />
-        <div className="container-x grid gap-14 py-24 lg:h-[calc(100svh-var(--header-h))] lg:max-h-[1000px] lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-0">
+        <div className="container-x grid gap-14 py-16 md:py-24 lg:min-h-[min(calc(100svh-var(--header-h)),1000px)] lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-8">
           <div className="lg:col-span-5">
             <p className="eyebrow text-blue-on-dark" data-reveal>
               How we build

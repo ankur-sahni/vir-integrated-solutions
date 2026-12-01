@@ -26,7 +26,7 @@ export function ContactSection({
   intro = "Tell us what you need and we'll plan it with you.",
 }: Props) {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="contact-section py-24 lg:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="contact-section py-16 md:py-24 lg:py-32">
       <div className="container-x grid gap-5 lg:grid-cols-12 lg:gap-6">
         <div className="contact-panel relative isolate flex min-w-0 flex-col overflow-clip rounded-panel bg-navy p-5 text-white sm:p-10 lg:col-span-5 lg:p-12" data-reveal>
           <p className="eyebrow text-blue-on-dark">{eyebrow}</p>
@@ -45,7 +45,7 @@ export function ContactSection({
               <span className="flex min-w-0 flex-col">
                 <span className="text-small text-white/65">Call</span>
                 {site.phones.map((p) => (
-                  <TrackedLink key={p} href={telHref(p)} event="call_click" location="contact" className="contact-value w-fit hover:text-blue-on-dark">
+                  <TrackedLink key={p} href={telHref(p)} event="call_click" location="contact" className="contact-value inline-flex min-h-11 w-fit items-center hover:text-blue-on-dark xl:min-h-8">
                     {p}
                   </TrackedLink>
                 ))}
@@ -81,7 +81,7 @@ export function ContactSection({
             <div className="flex items-start gap-3 border-t border-white/12 pt-6">
               <PinIcon size={18} className="mt-0.5 shrink-0 text-blue-on-dark" />
               <div>
-                <p className="max-w-[44ch] text-small text-white/75">{fullAddress}</p>
+                <p className="max-w-[44ch] text-[0.9375rem] text-white/75 sm:text-small">{fullAddress}</p>
                 <a
                   href={directionsHref}
                   target="_blank"

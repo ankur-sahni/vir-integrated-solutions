@@ -27,7 +27,7 @@ export default function ProductsPage() {
         pageName="your products"
         media="product-smart-racks"
       />
-      <section aria-labelledby="all-products" className="bg-mist py-24 lg:py-32">
+      <section aria-labelledby="all-products" className="bg-mist py-16 md:py-24 lg:py-32">
         <h2 id="all-products" className="sr-only">
           All product categories
         </h2>

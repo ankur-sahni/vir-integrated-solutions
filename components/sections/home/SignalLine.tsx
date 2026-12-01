@@ -26,12 +26,13 @@ export function SignalLine({ children, count }: { children: ReactNode; count: nu
 
   return (
     <div ref={ref} data-signal className="relative mt-16 lg:mt-20">
-      <span className="absolute top-0 bottom-0 left-[5.5px] w-px bg-[var(--hairline)] lg:inset-x-0 lg:top-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto" aria-hidden />
+      <span className="absolute top-0 bottom-0 left-[5.5px] w-px bg-[var(--hairline)] md:max-lg:hidden lg:inset-x-0 lg:top-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto" aria-hidden />
       <span
-        className="signal-pulse absolute top-0 left-0 h-16 w-px -translate-y-4 bg-gradient-to-b from-transparent via-blue to-transparent lg:h-px lg:w-32 lg:translate-y-0 lg:bg-gradient-to-r"
+        className="signal-pulse absolute top-0 left-0 h-16 w-px md:max-lg:hidden -translate-y-4 bg-gradient-to-b from-transparent via-blue to-transparent lg:h-px lg:w-32 lg:translate-y-0 lg:bg-gradient-to-r"
         aria-hidden
       />
-      <ol className="grid gap-10 lg:grid-cols-4 lg:gap-8">{children}</ol>
+      {/* Tablets use two columns; the connecting line only reads as one column (phones) or one row (desktop). */}
+      <ol className="grid gap-10 md:grid-cols-2 md:gap-x-8 lg:grid-cols-4 lg:gap-8">{children}</ol>
     </div>
   );
 }

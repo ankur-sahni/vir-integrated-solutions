@@ -6,7 +6,7 @@ import "./page.css";
 
 export function FaqSection({ faqs, className = "bg-white" }: { faqs: Faq[]; className?: string }) {
   return (
-    <section aria-labelledby="faq-title" className={`py-24 lg:py-32 ${className}`}>
+    <section aria-labelledby="faq-title" className={`py-16 md:py-24 lg:py-32 ${className}`}>
       <JsonLd data={faqSchema(faqs)} />
       <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">

@@ -66,10 +66,10 @@ export function Header({ nav }: { nav: NavEntry[] }) {
           : "bg-transparent",
       ].join(" ")}
     >
-      <div className="container-x flex h-full items-center justify-between gap-6">
+      <div className="container-x flex h-full items-center justify-between gap-4">
         <Logo tone={tone} size={44} />
 
-        <nav ref={navRef} aria-label="Main" className="hidden h-full lg:block">
+        <nav ref={navRef} aria-label="Main" className="hidden h-full xl:block">
           <ul className="flex h-full items-center gap-1">
             {nav.map((item) => (
               <li
@@ -110,7 +110,7 @@ export function Header({ nav }: { nav: NavEntry[] }) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <WhatsAppLink location="header" className={buttonClass("whatsapp", "md", "max-md:hidden")}>
             <WhatsAppIcon size={18} />
             WhatsApp
@@ -129,7 +129,7 @@ function isActive(pathname: string, href: string) {
 function navLinkClass(tone: "light" | "dark", active: boolean) {
   const ink = tone === "dark" ? "text-white/80 hover:text-white" : "text-navy/70 hover:text-navy";
   const current = active ? (tone === "dark" ? "text-white" : "text-navy") : "";
-  return `inline-flex h-10 items-center gap-1 rounded-control px-3.5 text-[0.9375rem] font-medium transition-colors duration-200 ${ink} ${current}`;
+  return `inline-flex h-11 items-center gap-1 rounded-control px-3.5 text-[0.9375rem] font-medium transition-colors duration-200 ${ink} ${current}`;
 }
 
 function MegaMenu({ item, open, onNavigate }: { item: NavEntry; open: boolean; onNavigate: () => void }) {

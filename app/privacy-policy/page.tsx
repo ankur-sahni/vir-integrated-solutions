@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
         text={`How ${site.name} handles the details you share with us.`}
         actions={false}
       />
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white py-16 md:py-24 lg:py-32">
         <div className="container-x">
           <div className="max-w-[68ch]">
             <p className="text-small text-navy/70">Last updated {UPDATED}</p>
