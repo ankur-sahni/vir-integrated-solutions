@@ -51,3 +51,61 @@
     transition: none;
   }
 }
+
+/* Street-map placeholder: faint streets, main roads, a river, and a route that runs to a pulsing office pin. */
+.street-minor {
+  stroke: color-mix(in srgb, var(--white) 5%, transparent);
+  stroke-width: 2;
+}
+.street-major {
+  fill: none;
+  stroke: color-mix(in srgb, var(--white) 10%, transparent);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.street-river {
+  fill: none;
+  stroke: color-mix(in srgb, var(--blue) 30%, transparent);
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.street-route {
+  fill: none;
+  stroke: var(--blue-on-dark);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.6 2.4;
+  animation: route-run 2.4s linear infinite;
+}
+.street-pin {
+  fill: var(--white);
+  stroke: var(--blue);
+  stroke-width: 5;
+}
+.street-ping {
+  fill: none;
+  stroke: var(--blue-on-dark);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: street-ping 2.8s var(--ease-out) infinite;
+}
+.street-ping-late {
+  animation-delay: 1.4s;
+}
+
+@keyframes route-run {
+  to {
+    stroke-dashoffset: -3;
+  }
+}
+@keyframes street-ping {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(4);
+  }
+}

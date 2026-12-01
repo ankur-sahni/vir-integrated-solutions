@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { requirementPresets } from "@/config/enquiry";
 import { PageHero } from "@/components/page/PageHero";
 import { MapEmbed } from "@/components/page/MapEmbed";
+import { CoverageMap } from "@/components/about/CoverageMap";
 import { ContactSection } from "@/components/sections/home/ContactSection";
 
 export const metadata: Metadata = pageMetadata("/contact", pageSeo.contact);
@@ -22,6 +23,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Let's plan your setup."
         text="Call, WhatsApp or send an enquiry. We reply within one business day."
+        aside={<CoverageMap className="coverage-map-hero h-auto w-full" reveal={false} />}
       />
       <ContactSection pageName="your services" presets={requirementPresets} eyebrow="Enquiry" title="Send an enquiry." intro="Share a few details and we'll call you back." />
       <section aria-label="Map" className="bg-mist pb-24 lg:pb-32">

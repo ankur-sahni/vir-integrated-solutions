@@ -1,0 +1,154 @@
+/* Section backdrop: slow-drifting blue glows and a faded dot grid, which the glass form blurs. */
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(180deg, var(--mist), color-mix(in srgb, var(--blue) 7%, var(--mist)));
+}
+.contact-section::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(26% 30% at 58% 26%, color-mix(in srgb, var(--blue) 42%, transparent), transparent 70%),
+    radial-gradient(24% 32% at 88% 70%, color-mix(in srgb, var(--blue-on-dark) 70%, transparent), transparent 70%),
+    radial-gradient(22% 26% at 70% 96%, color-mix(in srgb, var(--navy) 22%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 12% 92%, color-mix(in srgb, var(--blue) 18%, transparent), transparent 70%);
+  animation: contact-drift 16s ease-in-out infinite alternate;
+}
+.contact-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--navy) 20%, transparent) 1.2px, transparent 1.7px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(ellipse 55% 75% at 72% 50%, black 20%, transparent 75%);
+}
+
+@keyframes contact-drift {
+  from {
+    transform: translate3d(-3%, 2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, -3%, 0) scale(1.08);
+  }
+}
+
+/* Navy contact card: grid texture, a corner glow that breathes, and glowing channel tiles. */
+.contact-panel {
+  background:
+    radial-gradient(ellipse 90% 60% at 100% 0%, color-mix(in srgb, var(--blue) 32%, transparent), transparent 70%),
+    linear-gradient(to right, color-mix(in srgb, var(--white) 4%, transparent) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to bottom, color-mix(in srgb, var(--white) 4%, transparent) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--navy);
+}
+.contact-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 45% at 0% 100%, color-mix(in srgb, var(--blue) 26%, transparent), transparent 70%);
+  animation: field-glow 6s ease-in-out infinite alternate;
+}
+
+/* Status light: the same green as the rack LEDs, with a slow ping. */
+.contact-led {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--led-green);
+  box-shadow: 0 0 8px var(--led-green);
+}
+.contact-led::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--led-green);
+  animation: led-ping 2.4s var(--ease-out) infinite;
+}
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--white) 5%, transparent);
+  outline: 1px solid var(--hairline-on-dark);
+  outline-offset: -1px;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    outline-color var(--dur-fast) var(--ease-out);
+}
+.contact-channel-link:hover {
+  background: color-mix(in srgb, var(--white) 9%, transparent);
+  outline-color: color-mix(in srgb, var(--blue-on-dark) 40%, transparent);
+}
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: var(--blue-on-dark);
+  background: color-mix(in srgb, var(--blue) 18%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--blue-on-dark) 35%, transparent),
+    0 0 24px -4px color-mix(in srgb, var(--blue) 70%, transparent);
+}
+.contact-icon-whatsapp {
+  color: var(--whatsapp);
+  background: color-mix(in srgb, var(--whatsapp) 14%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--whatsapp) 40%, transparent),
+    0 0 24px -4px color-mix(in srgb, var(--whatsapp) 55%, transparent);
+}
+
+.contact-value {
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--white);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.contact-arrow {
+  color: var(--blue-on-dark);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.contact-channel-link:hover .contact-arrow {
+  transform: translateX(4px);
+}
+
+@media (min-width: 640px) {
+  .contact-channel {
+    gap: 16px;
+    padding: 16px 18px;
+  }
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .contact-value {
+    font-size: 1.0625rem;
+  }
+}
+
+@keyframes led-ping {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}

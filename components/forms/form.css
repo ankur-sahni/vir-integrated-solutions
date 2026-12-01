@@ -1,0 +1,132 @@
+/* Frosted glass card: the section's glows and dot grid blur through it. */
+.cf-card {
+  position: relative;
+  border-radius: var(--radius-panel);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--white) 66%, transparent),
+    color-mix(in srgb, var(--white) 38%, transparent)
+  );
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 var(--white),
+    0 1px 2px color-mix(in srgb, var(--navy) 5%, transparent),
+    0 30px 60px -30px color-mix(in srgb, var(--blue) 35%, transparent);
+}
+/* Gradient hairline edge, drawn with a mask so the fill stays translucent. */
+.cf-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    140deg,
+    var(--white),
+    color-mix(in srgb, var(--blue) 30%, transparent) 45%,
+    var(--white) 75%,
+    color-mix(in srgb, var(--blue) 20%, transparent)
+  );
+  mask:
+    linear-gradient(black 0 0) content-box exclude,
+    linear-gradient(black 0 0);
+}
+
+.cf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cf-field label {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.cf-field:focus-within label {
+  color: var(--blue);
+}
+
+.cf-control {
+  position: relative;
+}
+
+.cf-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px 0 44px;
+  border: 1px solid color-mix(in srgb, var(--blue) 26%, var(--mist));
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--white) 72%, transparent);
+  color: var(--navy);
+  font-size: 1rem;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--navy) 5%, transparent);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+.cf-input::placeholder {
+  color: color-mix(in srgb, var(--navy) 45%, transparent);
+}
+.cf-input:hover {
+  border-color: color-mix(in srgb, var(--blue) 55%, var(--mist));
+}
+.cf-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: var(--white);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--blue) 16%, transparent),
+    0 10px 24px -10px color-mix(in srgb, var(--blue) 45%, transparent);
+}
+.cf-input[aria-invalid="true"]:not(:focus) {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--navy) 14%, transparent);
+}
+
+.cf-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  translate: 0 -50%;
+  color: color-mix(in srgb, var(--navy) 40%, transparent);
+  pointer-events: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.cf-icon-top {
+  top: 17px;
+  translate: none;
+}
+.cf-control:focus-within .cf-icon,
+.cf-control:focus-within .cf-chevron {
+  color: var(--blue);
+}
+
+.cf-select {
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+.cf-select:invalid {
+  color: color-mix(in srgb, var(--navy) 55%, transparent);
+}
+.cf-select option {
+  color: var(--navy);
+}
+.cf-chevron {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  translate: 0 -50%;
+  color: color-mix(in srgb, var(--navy) 50%, transparent);
+  pointer-events: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.cf-textarea {
+  height: auto;
+  min-height: 128px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
