@@ -6,7 +6,7 @@ import { DeviceArt } from "@/components/art/DeviceArt";
 /** A render (or its drawn placeholder) filling its positioned parent. */
 export function Media({ media, sizes, priority = false }: { media: ImageKey; sizes: string; priority?: boolean }) {
   const slot = image(media);
-  if (slot.src) return <Image src={slot.src} alt={slot.alt} fill sizes={sizes} priority={priority} className="object-cover" />;
+  if (slot.src) return <Image src={slot.src} alt={slot.alt} fill sizes={sizes} priority={priority} className="media-photo object-cover" />;
   return slot.art ? <DeviceArt kind={slot.art} className="size-full p-[6%]" /> : null;
 }
 

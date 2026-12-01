@@ -21,7 +21,7 @@ export function MapEmbed() {
           referrerPolicy="no-referrer-when-downgrade"
         />
       ) : (
-        <div className="media-field absolute inset-0 flex flex-col items-center justify-center gap-6 px-6 text-center text-white">
+        <div className="map-field absolute inset-0 flex flex-col items-center justify-center gap-6 px-6 text-center text-white">
           <span className="flex size-14 items-center justify-center rounded-full bg-white/10 text-blue-on-dark ring-1 ring-white/15">
             <PinIcon size={24} />
           </span>

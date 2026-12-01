@@ -73,7 +73,7 @@ export function PageHero({ crumbs, eyebrow, title, text, pageName, media, morph,
         {media && (
           <HeroPointer className="mx-auto w-full max-w-[520px] lg:col-span-6 lg:max-w-none">
             <MediaMorph id={morph}>
-              <div className="page-hero-media media-field hero-fade-up" style={{ "--d": 1 } as React.CSSProperties}>
+              <div className="page-hero-media media-field media-field-dark hero-fade-up" style={{ "--d": 1 } as React.CSSProperties}>
                 <Media media={media} sizes="(min-width: 1024px) 45vw, 92vw" priority />
               </div>
             </MediaMorph>

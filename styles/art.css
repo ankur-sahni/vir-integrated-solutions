@@ -1,11 +1,10 @@
 /* Device illustration paint: all colours come from tokens. */
 .device-art .da-edge {
-  stroke: color-mix(in srgb, var(--white) 16%, transparent);
+  stroke: color-mix(in srgb, var(--white) 22%, transparent);
   stroke-width: 1;
 }
 .device-art .da-port {
-  fill: var(--navy);
-  fill-opacity: 0.85;
+  fill: color-mix(in srgb, var(--navy) 55%, black);
 }
 .device-art .da-unit {
   fill: color-mix(in srgb, var(--white) 8%, transparent);
@@ -22,7 +21,19 @@
   fill-opacity: 0.6;
 }
 .device-art .da-led {
-  fill: var(--blue-on-dark);
+  fill: var(--led-green);
+  filter: drop-shadow(0 0 2px var(--led-green));
+  animation: da-on 300ms var(--ease-out) calc(450ms + var(--n, 0) * 70ms) both;
+}
+.device-art .da-led-busy {
+  animation:
+    da-on 300ms var(--ease-out) calc(450ms + var(--n, 0) * 70ms) both,
+    da-flicker var(--busy) steps(1, end) calc(1400ms + var(--n, 0) * 90ms) infinite;
+}
+/* Lights stay dim until their card scrolls in, then power on like the hero rack. */
+html.js [data-reveal]:not([data-in]) .device-art .da-led {
+  animation: none;
+  opacity: 0.15;
 }
 .device-art .da-screen {
   fill: var(--blue);
@@ -58,20 +69,97 @@
   stroke: color-mix(in srgb, var(--white) 30%, transparent);
   stroke-width: 1;
 }
-.device-art .da-wave,
 .device-art .da-ink {
   fill: none;
   stroke: var(--blue-on-dark);
   stroke-width: 3;
   stroke-linecap: round;
 }
+/* Wi-Fi arcs float over the light studio, not a device face. */
+.device-art .da-wave {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
 .device-art .da-antenna {
   fill: none;
-  stroke: color-mix(in srgb, var(--white) 28%, transparent);
+  stroke: color-mix(in srgb, var(--navy) 70%, var(--white));
   stroke-width: 5;
   stroke-linecap: round;
 }
 .device-art .da-shadow {
+  --shadow: 0.2;
   fill: var(--navy);
-  opacity: 0.55;
+  opacity: var(--shadow);
+  filter: blur(7px);
+  transform-box: view-box;
+  transform-origin: 200px 262px;
+  animation: da-shadow 6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.4s);
+}
+
+/* Each device hovers gently over its shadow, offset per card so a grid never moves in step. */
+.device-art .da-body {
+  animation: da-float 6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.4s);
+}
+
+@keyframes da-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes da-shadow {
+  50% {
+    opacity: calc(var(--shadow) * 0.65);
+    transform: scaleX(0.88);
+  }
+}
+@keyframes da-on {
+  from {
+    opacity: 0.15;
+  }
+}
+@keyframes da-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0.25;
+  }
+  20% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0.3;
+  }
+  64% {
+    opacity: 1;
+  }
+}
+
+/* On navy (page headers) devices switch to the blue-glass paint so they stand out from the field. */
+.media-field-dark .device-art [fill="url(#da-front)"] {
+  fill: url(#da-front-dark);
+}
+.media-field-dark .device-art [fill="url(#da-top)"] {
+  fill: url(#da-top-dark);
+}
+.media-field-dark .device-art [fill="url(#da-side)"] {
+  fill: url(#da-side-dark);
+}
+.media-field-dark .device-art .da-port {
+  fill: var(--navy);
+  fill-opacity: 0.85;
+}
+.media-field-dark .device-art .da-wave {
+  stroke: var(--blue-on-dark);
+}
+.media-field-dark .device-art .da-antenna {
+  stroke: color-mix(in srgb, var(--white) 28%, transparent);
+}
+.media-field-dark .device-art .da-shadow {
+  --shadow: 0.5;
 }
