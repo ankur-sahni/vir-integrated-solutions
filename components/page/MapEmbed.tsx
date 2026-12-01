@@ -58,7 +58,7 @@ export function MapEmbed() {
               <PinIcon size={20} />
             </span>
             <p className="mt-4 font-display text-[1.125rem] font-semibold">{site.name}</p>
-            <p className="mt-1 text-small text-white/75">{fullAddress}</p>
+            <p className="mt-1 text-[0.9375rem] text-white/75 sm:text-small">{fullAddress}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <button type="button" onClick={() => setLoaded(true)} className={buttonClass("secondary-dark", "md")}>
                 Show map
@@ -72,7 +72,7 @@ export function MapEmbed() {
                 Open in Google Maps
               </a>
             </div>
-            <p className="mt-4 text-small text-white/60">Showing the map loads content from Google.</p>
+            <p className="mt-4 text-[0.9375rem] text-white/60 sm:text-small">Showing the map loads content from Google.</p>
           </div>
         </div>
       )}

@@ -68,7 +68,7 @@ export function MobileMenu({ tone, nav }: { tone: "light" | "dark"; nav: NavEntr
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen(true)}
-        className={`inline-flex size-11 items-center justify-center rounded-control lg:hidden ${ink}`}
+        className={`inline-flex size-11 items-center justify-center rounded-control xl:hidden ${ink}`}
       >
         <MenuIcon size={24} />
       </button>
@@ -81,7 +81,7 @@ export function MobileMenu({ tone, nav }: { tone: "light" | "dark"; nav: NavEntr
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="mobile-menu fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-white lg:hidden"
+            className="mobile-menu fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-white xl:hidden"
           >
             <div className="container-x flex h-[var(--header-h)] shrink-0 items-center justify-between">
               <Logo tone="light" size={44} onNavigate={close} />

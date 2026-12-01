@@ -105,8 +105,23 @@ html.js .reveal-words:not([data-in]) .w > span {
   html.js .reveal-words:not([data-in]) .w > span {
     transform: none;
   }
+  /* Without motion the strip would strand most brands off-screen, so it becomes a wrapped list. */
+  .marquee {
+    mask-image: none !important;
+  }
   .marquee-track {
     animation: none;
+    width: auto;
+    justify-content: center;
+  }
+  .marquee-track > ul {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 12px;
+  }
+  .marquee-track > ul[aria-hidden] {
+    display: none;
   }
 }
 

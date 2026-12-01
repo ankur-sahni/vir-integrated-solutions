@@ -25,7 +25,7 @@ export function Hero() {
       <div className="container-x grid items-center gap-10 pt-[calc(var(--header-h)+40px)] pb-16 lg:min-h-[inherit] lg:grid-cols-12 lg:gap-8 lg:pt-[var(--header-h)] lg:pb-0">
         <div className="lg:col-span-6 xl:col-span-6">
           <p className={`eyebrow text-blue-on-dark hero-fade-up`}>IT Infrastructure · North India</p>
-          <h1 id="hero-title" className="mt-5 text-display font-semibold text-white">
+          <h1 id="hero-title" className="mt-5 text-display font-semibold text-white max-[359px]:text-[2.5rem]">
             <span className="hero-line">
               <span className="hero-line-inner">Data centres,</span>
             </span>

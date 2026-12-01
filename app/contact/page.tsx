@@ -26,7 +26,7 @@ export default function ContactPage() {
         aside={<CoverageMap className="coverage-map-hero h-auto w-full" reveal={false} />}
       />
       <ContactSection pageName="your services" presets={requirementPresets} eyebrow="Enquiry" title="Send an enquiry." intro="Share a few details and we'll call you back." />
-      <section aria-label="Map" className="bg-mist pb-24 lg:pb-32">
+      <section aria-label="Map" className="bg-mist pb-16 md:pb-24 lg:pb-32">
         <div className="container-x">
           <MapEmbed />
         </div>

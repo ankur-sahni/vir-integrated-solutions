@@ -32,7 +32,7 @@ export default function ServicesPage() {
         media="solution-network"
       />
 
-      <section aria-labelledby="services-title" className="bg-white py-24 lg:py-32">
+      <section aria-labelledby="services-title" className="bg-white py-16 md:py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading id="services-title" eyebrow="What we do" title="Three ways we help." />
           <ul className="mt-14 grid gap-5 lg:mt-16 lg:grid-cols-3 lg:gap-6">

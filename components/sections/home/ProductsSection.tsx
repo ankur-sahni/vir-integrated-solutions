@@ -6,7 +6,7 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 
 export function ProductsSection() {
   return (
-    <section aria-labelledby="products-title" className="bg-white py-24 lg:py-36">
+    <section aria-labelledby="products-title" className="bg-white py-16 md:py-24 lg:py-32">
       <div className="container-x">
         <SectionHeading
           id="products-title"
@@ -23,7 +23,7 @@ export function ProductsSection() {
 
       {/* Phones get an intentional snap row; larger screens get the grid. */}
       <div className="container-x mt-14 lg:mt-16">
-        <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 lg:gap-6">
+        <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-6 xl:grid-cols-4">
           {featuredProducts.map((p, i) => (
             <li key={p.slug} className="w-[86%] shrink-0 snap-start md:w-auto">
               <Card

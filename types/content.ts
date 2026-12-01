@@ -47,7 +47,7 @@ export type Product = {
   featured: boolean;
   order: number;
   summary: string;
-  types: { name: string; text: string; image: ImageKey }[];
+  types: { name: string; text: string }[];
   useCases: string[];
   brands: string[];
   relatedSolution: SolutionSlug;

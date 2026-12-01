@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function WhyVir() {
   return (
-    <section aria-labelledby="why-title" className="bg-mist py-24 lg:py-36">
+    <section aria-labelledby="why-title" className="bg-mist py-16 md:py-24 lg:py-32">
       <div className="container-x">
         <SectionHeading id="why-title" eyebrow="Why VIR" title="Why teams choose VIR." />
         <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">

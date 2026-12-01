@@ -6,6 +6,7 @@ import { productBySlug, products } from "@/data/products";
 import { solutionBySlug } from "@/data/solutions";
 import { PageHero } from "@/components/page/PageHero";
 import { FaqSection } from "@/components/page/FaqSection";
+import { FeatureGrid } from "@/components/page/FeatureGrid";
 import { CtaBand } from "@/components/page/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RevealText } from "@/components/ui/RevealText";
@@ -45,28 +46,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         morph={product.slug}
       />
 
-      <section aria-labelledby="types-title" className="bg-white py-24 lg:py-32">
-        <div className="container-x">
-          <SectionHeading id="types-title" eyebrow="Range" title="Types we supply." />
-          <ul className={`mt-14 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:gap-6 ${product.types.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-            {product.types.map((t, i) => (
-              <li key={t.name} className="rounded-card bg-white shadow-sm outline outline-1 -outline-offset-1 outline-[var(--hairline)]" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                <div className="card-media media-field">
-                  <div className="absolute inset-0">
-                    <Media media={t.image} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
-                  </div>
-                </div>
-                <div className="px-6 pt-5 pb-6">
-                  <h3 className="text-h3 text-navy">{t.name}</h3>
-                  <p className="mt-1.5 text-[0.9375rem] leading-normal text-navy/70">{t.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <FeatureGrid
+        items={product.types.map((t) => ({ title: t.name, text: t.text }))}
+        heading={<SectionHeading id="types-title" eyebrow="Range" title="Types we supply." />}
+      />
 
-      <section aria-labelledby="uses-title" className="bg-mist py-24 lg:py-32">
+      <section aria-labelledby="uses-title" className="bg-mist py-16 md:py-24 lg:py-32">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className={product.brands.length ? "lg:col-span-6" : "lg:col-span-8"}>
             <p className="eyebrow text-blue" data-reveal>
@@ -100,7 +85,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </section>
 
       {solution && (
-        <section aria-labelledby="solution-title" className="bg-white pt-24 lg:pt-32">
+        <section aria-labelledby="solution-title" className="bg-white pt-16 md:pt-24 lg:pt-32">
           <div className="container-x">
             <h2 id="solution-title" className="eyebrow font-sans text-blue" data-reveal>
               Part of a complete build

@@ -13,7 +13,7 @@ export function BrandsMarquee() {
   );
 
   return (
-    <section aria-labelledby="brands-title" className="overflow-clip border-y border-[var(--hairline)] bg-white py-16 lg:py-20">
+    <section aria-labelledby="brands-title" className="overflow-clip border-y border-[var(--hairline)] bg-white py-12 md:py-16 lg:py-24">
       <div className="container-x">
         <h2 id="brands-title" className="eyebrow text-center font-sans text-blue" data-reveal>
           Brands we supply

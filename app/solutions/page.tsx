@@ -27,7 +27,7 @@ export default function SolutionsPage() {
         pageName="your solutions"
         media="solution-data-centre"
       />
-      <section aria-labelledby="all-solutions" className="bg-mist py-24 lg:py-32">
+      <section aria-labelledby="all-solutions" className="bg-mist py-16 md:py-24 lg:py-32">
         <h2 id="all-solutions" className="sr-only">
           All solutions
         </h2>

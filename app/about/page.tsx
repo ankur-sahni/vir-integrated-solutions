@@ -10,7 +10,6 @@ import { FeatureGrid } from "@/components/page/FeatureGrid";
 import { CtaBand } from "@/components/page/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RevealText } from "@/components/ui/RevealText";
-import { FourS } from "@/components/sections/home/FourS";
 import { CoverageMap } from "@/components/about/CoverageMap";
 
 const PAGE_NAME = "working with VIR";
@@ -35,7 +34,7 @@ export default function AboutPage() {
 
       <FeatureGrid items={companyIntro} heading={<SectionHeading id="intro-title" eyebrow="Who we are" title="One partner for IT." />} />
 
-      <section aria-labelledby="founder-title" className="relative isolate overflow-clip bg-navy py-24 text-white lg:py-32">
+      <section aria-labelledby="founder-title" className="relative isolate overflow-clip bg-navy py-16 text-white md:py-24 lg:py-32">
         <div
           className="absolute top-1/2 left-[12%] -z-10 size-[720px] -translate-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--blue)_26%,transparent),transparent_65%)]"
           aria-hidden
@@ -71,9 +70,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <FourS />
-
-      <section aria-labelledby="coverage-title" className="bg-mist py-24 lg:py-32">
+      <section aria-labelledby="coverage-title" className="bg-mist py-16 md:py-24 lg:py-32">
         <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <p className="eyebrow text-blue" data-reveal>
@@ -97,7 +94,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="values-title" className="bg-white py-24 lg:py-32">
+      <section aria-labelledby="values-title" className="bg-white py-16 md:py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading id="values-title" eyebrow="Values" title="What we stand for." />
           <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">

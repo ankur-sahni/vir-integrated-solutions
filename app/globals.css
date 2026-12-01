@@ -47,6 +47,9 @@
   --breakpoint-3xl: 120rem;
 }
 
+/* Phones on their side: too short for both a sticky header and a bottom contact bar. */
+@custom-variant short-landscape (@media (max-height: 500px) and (orientation: landscape));
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;

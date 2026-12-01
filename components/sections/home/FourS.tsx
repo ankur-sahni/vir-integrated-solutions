@@ -4,7 +4,7 @@ import { SignalLine } from "./SignalLine";
 
 export function FourS() {
   return (
-    <section aria-labelledby="four-s-title" className="bg-white py-24 lg:py-36">
+    <section aria-labelledby="four-s-title" className="bg-white py-16 md:py-24 lg:py-32">
       <div className="container-x">
         <div className="max-w-2xl">
           <p className="eyebrow text-blue" data-reveal>
