@@ -2,13 +2,14 @@
 
 import { useLayoutEffect } from "react";
 import { processSteps } from "@/data/process";
+import { onSmoothScroll } from "@/lib/motion";
 
 const LAYERS = processSteps.map((s) => s.layer);
 const PIN_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
-/** Pins the story on desktop and slides each rack layer in as its step comes up. Below 1024px the section stays static. */
+/** Holds the story in place on desktop (CSS sticky) and slides each rack layer in as its step comes up. Below 1024px the section stays static. */
 export function StoryMotion({ targetId }: { targetId: string }) {
-  // Layout effect so the pin spacer GSAP wraps around the section is removed before React detaches it on navigation.
+  // Layout effect so the scroll trigger is gone before React detaches the section on navigation.
   useLayoutEffect(() => {
     const section = document.getElementById(targetId);
     if (!section || !window.matchMedia(PIN_QUERY).matches) return;
@@ -32,11 +33,11 @@ export function StoryMotion({ targetId }: { targetId: string }) {
         section.setAttribute("data-pinned", "");
         section.setAttribute("data-step", "0");
 
+        const track = section.parentElement ?? section;
         ScrollTrigger.create({
-          trigger: section,
+          trigger: track,
           start: `top ${header}px`,
-          end: () => `+=${window.innerHeight * 4}`,
-          pin: true,
+          end: () => `+=${track.offsetHeight - section.offsetHeight}`,
           scrub: 0.6,
           animation: tl,
           // Pinned content never moves, so lower items could sit below the reveal threshold forever.
@@ -50,7 +51,10 @@ export function StoryMotion({ targetId }: { targetId: string }) {
         });
       }, section);
 
+      const offSmooth = onSmoothScroll(ScrollTrigger.update);
+
       revert = () => {
+        offSmooth();
         ctx.revert();
         section.removeAttribute("data-pinned");
         section.removeAttribute("data-powered");

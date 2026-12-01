@@ -6,7 +6,7 @@ import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { CircuitTraces } from "./hero/CircuitTraces";
 import { HeroPointer } from "./hero/HeroPointer";
-import { RackIllustration } from "./hero/RackIllustration";
+import { ServerStack } from "./hero/ServerStack";
 import "./hero/hero.css";
 
 export function Hero() {
@@ -54,7 +54,7 @@ export function Hero() {
         </div>
 
         <HeroPointer className="mx-auto w-full max-w-[420px] sm:max-w-[480px] lg:col-span-6 lg:max-w-none">
-          <RackIllustration className="mx-auto h-auto w-full lg:h-[min(calc(100svh-var(--strip-h)-var(--header-h)-96px),720px)] lg:w-auto" />
+          <ServerStack className="mx-auto h-auto w-full lg:h-[min(calc(100svh-var(--strip-h)-var(--header-h)-96px),720px)] lg:w-auto" />
         </HeroPointer>
       </div>
     </section>

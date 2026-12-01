@@ -152,7 +152,7 @@ export function ContactForm({ options, defaultRequirement = "", pageName, preset
         <button type="submit" disabled={status === "sending"} className={buttonClass("primary", "lg", "disabled:opacity-60")}>
           {status === "sending" ? "Sending…" : "Send enquiry"}
         </button>
-        <p className="text-small text-navy/60" aria-live="polite">
+        <p className="text-small text-navy/70" aria-live="polite">
           {status === "error" ? "Something went wrong. Please call or WhatsApp us." : "We never share your details."}
         </p>
       </div>

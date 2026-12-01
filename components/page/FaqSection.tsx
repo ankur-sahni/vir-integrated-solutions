@@ -1,10 +1,13 @@
 import type { Faq } from "@/types/content";
 import { RevealText } from "@/components/ui/RevealText";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqSchema } from "@/lib/schema";
 import "./page.css";
 
 export function FaqSection({ faqs, className = "bg-white" }: { faqs: Faq[]; className?: string }) {
   return (
     <section aria-labelledby="faq-title" className={`py-24 lg:py-32 ${className}`}>
+      <JsonLd data={faqSchema(faqs)} />
       <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <p className="eyebrow text-blue" data-reveal>

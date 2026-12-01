@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { productBySlug, products } from "@/data/products";
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const product = productBySlug((await params).slug);
   if (!product) return {};
-  return { title: product.seo.title, description: product.seo.description, keywords: product.seo.keywords };
+  return pageMetadata(`/products/${product.slug}`, product.seo);
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
@@ -88,7 +89,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               </h2>
               <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-3" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
                 {product.brands.map((b) => (
-                  <li key={b} className="font-display text-[clamp(1.5rem,1.2rem+1vw,2.25rem)] font-semibold tracking-[-0.02em] text-navy/45">
+                  <li key={b} className="font-display text-[clamp(1.5rem,1.2rem+1vw,2.25rem)] font-semibold tracking-[-0.02em] text-navy/60">
                     {b}
                   </li>
                 ))}
@@ -114,7 +115,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                   </div>
                 </MediaMorph>
                 <div className="relative flex-1 px-6 pt-6 pr-14 pb-8 md:px-12 lg:px-16">
-                  <p className="text-small text-navy/60">Solution</p>
+                  <p className="text-small text-navy/70">Solution</p>
                   <h3 className="mt-2 font-display text-[clamp(1.375rem,1.15rem+0.9vw,2rem)] leading-tight font-semibold tracking-[-0.02em] text-navy">{solution.name}</h3>
                   <p className="mt-3 max-w-[40ch] text-navy/70">{solution.summary}</p>
                   <ArrowRightIcon size={24} className="card-arrow absolute right-6 bottom-8 text-blue md:right-10" />

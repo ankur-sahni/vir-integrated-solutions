@@ -18,6 +18,8 @@ export const site = {
   },
   gstin: "03DUJPS1246E1ZS",
   areaServed: "North India",
+  // TODO: client to share the office map pin; coordinates feed the LocalBusiness schema.
+  geo: null as { lat: number; lng: number } | null,
   regionsServed: ["Punjab", "Chandigarh", "Haryana", "Himachal Pradesh", "Jammu & Kashmir", "Delhi", "Uttarakhand", "Uttar Pradesh", "Rajasthan"],
   founder: { name: "Chander Shekher", experience: "13+ years" },
   // TODO: client creates social pages in late December 2026.

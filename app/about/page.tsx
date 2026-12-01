@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/config/seo";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { site } from "@/config/site";
 import { image } from "@/config/images";
@@ -13,11 +15,7 @@ import { CoverageMap } from "@/components/about/CoverageMap";
 
 const PAGE_NAME = "working with VIR";
 
-export const metadata: Metadata = {
-  title: "About VIR Integrated Solutions",
-  description:
-    "VIR Integrated Solutions designs, supplies, installs and supports IT infrastructure for corporates and enterprises across North India, from Mohali.",
-};
+export const metadata: Metadata = pageMetadata("/about", pageSeo.about);
 
 export default function AboutPage() {
   const photo = image("founder");

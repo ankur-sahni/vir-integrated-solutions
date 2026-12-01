@@ -7,7 +7,7 @@ import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 /** Sticky Call + WhatsApp bar under 768px; a single floating WhatsApp button above it. */
 export function ContactDock() {
   return (
-    <>
+    <aside aria-label="Quick contact">
       <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-[var(--hairline)] bg-white/90 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
         <TrackedLink href={telHref(site.phones[0])} event="call_click" location="mobile-bar" className={buttonClass("secondary", "md", "h-12")}>
           <PhoneIcon size={18} />
@@ -26,6 +26,6 @@ export function ContactDock() {
       >
         <WhatsAppIcon size={26} />
       </WhatsAppLink>
-    </>
+    </aside>
   );
 }

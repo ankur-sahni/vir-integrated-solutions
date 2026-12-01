@@ -7,6 +7,10 @@
   --accent: #F26B1D;
   --whatsapp: #25D366;
 
+  /* Equipment status lights in the rack illustration only. */
+  --led-green: #3EE08F;
+  --led-red: #FF4D5A;
+
   /* Blue lightened toward white so small text on navy passes AA. */
   --blue-on-dark: color-mix(in srgb, var(--blue) 45%, var(--white));
 

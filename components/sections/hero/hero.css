@@ -65,18 +65,94 @@
   animation-delay: calc(250ms + var(--d, 0) * 80ms);
 }
 
-.hero-led {
+.rack-led-ok .rack-led-core {
+  fill: var(--led-green);
+}
+.rack-led-fault .rack-led-core {
+  fill: var(--led-red);
+}
+.rack-led-info .rack-led-core {
   fill: var(--blue-on-dark);
-  opacity: 0.12;
-  animation: led-on 240ms var(--ease-out) forwards;
-  animation-delay: calc(500ms + var(--i) * 32ms);
 }
 
-.hero-led-live {
+.srv-base {
+  fill: var(--navy);
+}
+.srv-front {
+  fill: color-mix(in srgb, var(--navy) 80%, black);
+}
+.srv-bay {
+  fill: color-mix(in srgb, var(--navy) 55%, black);
+  stroke: color-mix(in srgb, var(--white) 7%, transparent);
+  stroke-width: 0.75;
+}
+.srv-grip {
+  fill: color-mix(in srgb, var(--white) 16%, transparent);
+}
+.srv-ear {
+  fill: color-mix(in srgb, var(--white) 8%, transparent);
+}
+.srv-handle {
+  fill: none;
+  stroke: color-mix(in srgb, var(--white) 26%, transparent);
+  stroke-width: 1.5;
+}
+.srv-screw {
+  fill: var(--navy);
+}
+.srv-button {
+  fill: color-mix(in srgb, var(--navy) 60%, black);
+  stroke: color-mix(in srgb, var(--white) 18%, transparent);
+  stroke-width: 1;
+}
+.srv-vent {
+  fill: color-mix(in srgb, var(--white) 14%, transparent);
+}
+.srv-slot {
+  stroke: color-mix(in srgb, var(--navy) 70%, transparent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.srv-seam {
+  stroke: color-mix(in srgb, var(--white) 10%, transparent);
+  stroke-width: 1;
+}
+.srv-rim {
+  fill: none;
+  stroke: var(--blue-on-dark);
+  stroke-opacity: 0.4;
+  stroke-width: 1;
+}
+.srv-shadow {
+  fill: var(--navy);
+  opacity: 0.7;
+}
+
+/* Servers slide into the stack top to bottom before their lights come on. */
+.hero-server {
+  animation: server-in 900ms var(--ease-out) both;
+  animation-delay: calc(150ms + var(--s) * 110ms);
+}
+
+.hero-led {
+  opacity: 0.12;
+  animation: led-on 240ms var(--ease-out) forwards;
+  animation-delay: calc(500ms + var(--i) * 12ms);
+}
+
+/* Drive and port activity: quick irregular flicker, each light on its own period. */
+.hero-led-busy {
   animation:
     led-on 240ms var(--ease-out) forwards,
-    blink 2.4s 2s ease-in-out infinite;
-  animation-delay: calc(500ms + var(--i) * 32ms), calc(1800ms + var(--i) * 170ms);
+    flicker var(--busy) steps(1, end) infinite;
+  animation-delay: calc(500ms + var(--i) * 12ms), calc(1800ms + var(--i) * 37ms);
+}
+
+.hero-led-fault {
+  animation:
+    led-on 240ms var(--ease-out) forwards,
+    blink 1.6s ease-in-out infinite;
+  animation-delay: calc(500ms + var(--i) * 12ms), 1800ms;
 }
 
 .hero-screen {
@@ -138,6 +214,30 @@
     opacity: 0.35;
   }
 }
+@keyframes server-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0.25;
+  }
+  20% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0.3;
+  }
+  64% {
+    opacity: 1;
+  }
+}
 @keyframes screen-on {
   to {
     opacity: 0.9;
@@ -163,7 +263,8 @@
     opacity: 1;
   }
   .hero-led,
-  .hero-led-live {
+  .hero-led-busy,
+  .hero-led-fault {
     animation: none;
     opacity: 1;
   }
@@ -173,6 +274,7 @@
   }
   .hero-line-inner,
   .hero-fade-up,
+  .hero-server,
   .hero-sweep {
     animation: none;
   }

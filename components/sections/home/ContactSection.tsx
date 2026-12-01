@@ -42,7 +42,7 @@ export function ContactSection({
                 <PhoneIcon size={18} />
               </span>
               <div className="flex flex-col">
-                <span className="text-small text-navy/60">Call</span>
+                <span className="text-small text-navy/70">Call</span>
                 {site.phones.map((p) => (
                   <TrackedLink key={p} href={telHref(p)} event="call_click" location="contact" className="w-fit font-medium text-navy hover:text-blue">
                     {p}
@@ -55,7 +55,7 @@ export function ContactSection({
                 <WhatsAppIcon size={18} />
               </span>
               <div className="flex flex-col">
-                <span className="text-small text-navy/60">WhatsApp</span>
+                <span className="text-small text-navy/70">WhatsApp</span>
                 <TrackedLink href={whatsappHref(pageName)} event="whatsapp_click" location="contact" className="w-fit font-medium text-navy hover:text-blue">
                   Chat on WhatsApp
                 </TrackedLink>
@@ -66,7 +66,7 @@ export function ContactSection({
                 <MailIcon size={18} />
               </span>
               <div className="flex flex-col">
-                <span className="text-small text-navy/60">Email</span>
+                <span className="text-small text-navy/70">Email</span>
                 <TrackedLink href={`mailto:${site.email}`} event="email_click" location="contact" className="w-fit font-medium text-navy hover:text-blue">
                   {site.email}
                 </TrackedLink>
@@ -77,7 +77,7 @@ export function ContactSection({
                 <PinIcon size={18} />
               </span>
               <div className="flex flex-col">
-                <span className="text-small text-navy/60">Office</span>
+                <span className="text-small text-navy/70">Office</span>
                 <span className="max-w-[40ch] text-navy">{fullAddress}</span>
               </div>
             </li>

@@ -12,12 +12,20 @@
 }
 
 .story-led {
-  fill: var(--blue-on-dark);
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
 .story-fill {
   transform: scaleY(1);
+}
+
+/* Desktop pin: the section sticks while its taller track scrolls past. Sticky never counts as a layout shift, unlike a fixed-position pin. */
+.story-track:has(> .story[data-pinned]) {
+  height: calc(min(100svh - var(--header-h), 1000px) + 400svh);
+}
+.story[data-pinned] {
+  position: sticky;
+  top: var(--header-h);
 }
 
 /* Pinned mode (desktop): steps dim until active, the track fills with progress, LEDs wait for the end. */

@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/config/seo";
+import { pageMetadata } from "@/lib/seo";
+import { itemListSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { products } from "@/data/products";
 import { PageHero } from "@/components/page/PageHero";
 import { CtaBand } from "@/components/page/CtaBand";
 import { Card } from "@/components/ui/Card";
 import { BrandsMarquee } from "@/components/sections/home/BrandsMarquee";
 
-export const metadata: Metadata = {
-  title: "IT Hardware Supplier in Chandigarh & Punjab",
-  description:
-    "Servers, computing, networking, firewalls, CCTV, biometrics, IP PBX, online UPS and smart racks, supplied and installed across Chandigarh, Mohali and Punjab.",
-};
+export const metadata: Metadata = pageMetadata("/products", pageSeo.products);
 
 export default function ProductsPage() {
   const sorted = [...products].sort((a, b) => a.order - b.order);
   return (
     <>
+      <JsonLd data={itemListSchema(sorted.map((p) => ({ name: p.name, path: `/products/${p.slug}` })))} />
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },

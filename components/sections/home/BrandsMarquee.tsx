@@ -5,7 +5,7 @@ export function BrandsMarquee() {
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {brands.map((b) => (
-        <li key={b} className="px-8 font-display text-[clamp(1.5rem,1.2rem+1.4vw,2.75rem)] font-semibold tracking-[-0.02em] whitespace-nowrap text-navy/40 lg:px-12">
+        <li key={b} className="px-8 font-display text-[clamp(1.5rem,1.2rem+1.4vw,2.75rem)] font-semibold tracking-[-0.02em] whitespace-nowrap text-navy/60 lg:px-12">
           {b}
         </li>
       ))}

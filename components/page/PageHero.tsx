@@ -8,6 +8,8 @@ import { Media, MediaMorph } from "@/components/ui/Media";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { HeroPointer } from "@/components/sections/hero/HeroPointer";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 import "@/components/sections/hero/hero.css";
 import "./page.css";
 
@@ -21,11 +23,14 @@ type Props = {
   media?: ImageKey;
   /** Slug shared with the card that links here, so its media morphs into this hero. */
   morph?: string;
+  /** Hide the WhatsApp and Call buttons, e.g. on the privacy policy. */
+  actions?: boolean;
 };
 
-export function PageHero({ crumbs, eyebrow, title, text, pageName, media, morph }: Props) {
+export function PageHero({ crumbs, eyebrow, title, text, pageName, media, morph, actions = true }: Props) {
   return (
     <section data-hero aria-labelledby="page-title" className="relative isolate -mt-[var(--header-h)] overflow-clip bg-navy text-white">
+      <JsonLd data={breadcrumbSchema(crumbs)} />
       <div className="hero-grid absolute inset-0 -z-10" aria-hidden />
       <div data-spotlight className="hero-spotlight absolute inset-0 -z-10" aria-hidden />
 
@@ -48,18 +53,20 @@ export function PageHero({ crumbs, eyebrow, title, text, pageName, media, morph 
             <p className="mt-6 max-w-[44ch] text-white/75 hero-fade-up" style={{ "--d": 1 } as React.CSSProperties}>
               {text}
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3 hero-fade-up sm:gap-4" style={{ "--d": 2 } as React.CSSProperties}>
-              <Magnetic>
-                <TrackedLink href={whatsappHref(pageName)} event="whatsapp_click" location="page-hero" className={buttonClass("primary", "lg")}>
-                  <WhatsAppIcon size={20} />
-                  Chat on WhatsApp
+            {actions && (
+              <div className="mt-9 flex flex-wrap items-center gap-3 hero-fade-up sm:gap-4" style={{ "--d": 2 } as React.CSSProperties}>
+                <Magnetic>
+                  <TrackedLink href={whatsappHref(pageName)} event="whatsapp_click" location="page-hero" className={buttonClass("primary", "lg")}>
+                    <WhatsAppIcon size={20} />
+                    Chat on WhatsApp
+                  </TrackedLink>
+                </Magnetic>
+                <TrackedLink href={telHref(site.phones[0])} event="call_click" location="page-hero" className={buttonClass("ghost-dark", "lg")}>
+                  <PhoneIcon size={18} />
+                  Call now
                 </TrackedLink>
-              </Magnetic>
-              <TrackedLink href={telHref(site.phones[0])} event="call_click" location="page-hero" className={buttonClass("ghost-dark", "lg")}>
-                <PhoneIcon size={18} />
-                Call now
-              </TrackedLink>
-            </div>
+              </div>
+            )}
           </div>
         </ViewTransition>
 

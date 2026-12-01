@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { notFound } from "next/navigation";
 import { solutionBySlug, solutions } from "@/data/solutions";
 import { productBySlug } from "@/data/products";
@@ -24,7 +27,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/solutions/[slug]">): Promise<Metadata> {
   const solution = solutionBySlug((await params).slug);
   if (!solution) return {};
-  return { title: solution.seo.title, description: solution.seo.description, keywords: solution.seo.keywords };
+  return pageMetadata(`/solutions/${solution.slug}`, solution.seo);
 }
 
 export default async function SolutionPage({ params }: PageProps<"/solutions/[slug]">) {
@@ -35,6 +38,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
 
   return (
     <>
+      <JsonLd data={serviceSchema({ name: solution.name, description: solution.seo.description, path: `/solutions/${solution.slug}` })} />
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },

@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/config/seo";
+import { pageMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { serviceFaqs, services, supportSteps } from "@/data/services";
 import { PageHero } from "@/components/page/PageHero";
 import { StepList } from "@/components/page/StepList";
@@ -8,15 +12,14 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const PAGE_NAME = "Network AMC and support";
 
-export const metadata: Metadata = {
-  title: "Network AMC & IT Support in Chandigarh & Mohali",
-  description:
-    "Network AMC, installation and IT support for businesses in Chandigarh, Mohali and North India, delivered by our own dedicated teams.",
-};
+export const metadata: Metadata = pageMetadata("/services", pageSeo.services);
 
 export default function ServicesPage() {
   return (
     <>
+      {services.map((s) => (
+        <JsonLd key={s.id} data={serviceSchema({ name: s.title, description: s.text, path: `/services#${s.id}` })} />
+      ))}
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },

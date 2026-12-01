@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/config/seo";
+import { pageMetadata } from "@/lib/seo";
+import { businessSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { requirementPresets } from "@/config/enquiry";
 import { PageHero } from "@/components/page/PageHero";
 import { MapEmbed } from "@/components/page/MapEmbed";
 import { ContactSection } from "@/components/sections/home/ContactSection";
 
-export const metadata: Metadata = {
-  title: "Contact VIR Integrated Solutions, Mohali",
-  description:
-    "Call, WhatsApp or send an enquiry to VIR Integrated Solutions in Mullanpur, Mohali. We reply within one business day.",
-};
+export const metadata: Metadata = pageMetadata("/contact", pageSeo.contact);
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={businessSchema()} />
       <PageHero
         crumbs={[
           { href: "/", label: "Home" },

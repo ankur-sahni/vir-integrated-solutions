@@ -45,8 +45,8 @@
   padding: 1.5px;
   background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), var(--blue), transparent 65%);
   mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
   mask-composite: exclude;
   opacity: 0;
   transition: opacity var(--dur-fast) var(--ease-out);

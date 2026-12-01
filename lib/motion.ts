@@ -12,3 +12,15 @@ export function prefersReducedMotion() {
 export function canUsePointerMotion() {
   return window.matchMedia(FINE_POINTER).matches && !prefersReducedMotion();
 }
+
+const smoothScrollListeners = new Set<() => void>();
+
+/** Runs on each smooth-scroll frame, before paint; native scroll events arrive a frame late and make pins jump. */
+export function onSmoothScroll(listener: () => void) {
+  smoothScrollListeners.add(listener);
+  return () => void smoothScrollListeners.delete(listener);
+}
+
+export function emitSmoothScroll() {
+  smoothScrollListeners.forEach((listener) => listener());
+}
