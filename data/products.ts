@@ -1,6 +1,8 @@
 import type { Product } from "@/types/content";
 
-// TODO: verify brand lists and FAQ answers with client before launch.
+// Types for switches, access points, firewalls, CCTV, UPS and smart racks follow the client's list (3 Dec 2026).
+// Per-category brands are mapped from the client's brand list by what each brand makes.
+// TODO: verify the brand mapping, the other six categories and FAQ answers with client before launch.
 export const products: Product[] = [
   {
     slug: "servers",
@@ -14,7 +16,7 @@ export const products: Product[] = [
       { name: "Storage servers", text: "NAS and storage-dense servers for files and backups." },
     ],
     useCases: ["Virtualisation and private cloud", "ERP and database hosting", "File, backup and archive", "Branch office servers"],
-    brands: ["Dell", "HPE", "Lenovo"],
+    brands: [],
     relatedSolution: "data-centre-it-infrastructure",
     faqs: [
       { q: "Rack or tower server?", a: "Rack servers suit server rooms and growth; towers suit small offices without a rack." },
@@ -26,7 +28,7 @@ export const products: Product[] = [
     seo: {
       title: "Server Supplier in Chandigarh & Punjab",
       description: "Rack, tower and storage servers supplied, installed and configured for businesses in Chandigarh, Mohali and across Punjab.",
-      keywords: ["server supplier Chandigarh", "rack server dealer Punjab", "Dell server Mohali"],
+      keywords: ["server supplier Chandigarh", "rack server dealer Punjab", "tower server Mohali"],
     },
   },
   {
@@ -41,7 +43,7 @@ export const products: Product[] = [
       { name: "Laptops", text: "Business laptops built for travel, security and long battery life." },
     ],
     useCases: ["New office setups", "Hardware refresh cycles", "Design and engineering teams", "Remote and field staff"],
-    brands: ["Dell", "HP", "Lenovo"],
+    brands: ["Acer"],
     relatedSolution: "data-centre-it-infrastructure",
     faqs: [
       { q: "Do you supply in bulk for offices?", a: "Yes. We supply and set up desktops and laptops for whole teams." },
@@ -95,7 +97,7 @@ export const products: Product[] = [
       { name: "SD-WAN edge", text: "Multiple links balanced for speed and failover." },
     ],
     useCases: ["Branch connectivity", "Dual-ISP failover", "Site-to-site VPN", "Campus routing"],
-    brands: ["Cisco"],
+    brands: [],
     relatedSolution: "network-cyber-security",
     faqs: [
       { q: "Can a router balance two internet lines?", a: "Yes. We configure load balancing and automatic failover across ISPs." },
@@ -107,7 +109,7 @@ export const products: Product[] = [
     seo: {
       title: "Enterprise Router Supplier in Chandigarh",
       description: "Branch and enterprise routers with VPN and ISP failover, supplied and configured in Chandigarh, Mohali and Punjab.",
-      keywords: ["router supplier Chandigarh", "enterprise router Punjab", "Cisco router Mohali"],
+      keywords: ["router supplier Chandigarh", "enterprise router Punjab", "SD-WAN router Mohali"],
     },
   },
   {
@@ -115,15 +117,14 @@ export const products: Product[] = [
     name: "Network Switches",
     featured: true,
     order: 5,
-    summary: "Access, core and PoE switching.",
+    summary: "Enterprise core, access and PoE switching.",
     types: [
+      { name: "Core switches", text: "High-capacity switching for the heart of your network." },
       { name: "Access switches", text: "Managed switches that connect desks, phones and printers." },
       { name: "PoE switches", text: "Power and data over one cable for cameras, phones and Wi-Fi." },
-      { name: "Core switches", text: "High-capacity switching for the heart of your network." },
-      { name: "Industrial switches", text: "Rugged switches for factories and harsh environments." },
     ],
     useCases: ["Office LAN builds", "CCTV and IP phone networks", "Campus backbones", "Plant and warehouse networks"],
-    brands: ["Cisco"],
+    brands: ["Arista", "Ruckus", "Ubiquiti", "TP-Link Omada", "Digisol"],
     relatedSolution: "network-cyber-security",
     faqs: [
       { q: "What is a PoE switch for?", a: "PoE switches power cameras, phones and access points over the network cable." },
@@ -134,7 +135,7 @@ export const products: Product[] = [
     cardImage: "product-network-switches",
     seo: {
       title: "Network Switch Supplier in Chandigarh & Punjab",
-      description: "Managed access, PoE, core and industrial network switches supplied and configured in Chandigarh, Mohali and Punjab.",
+      description: "Enterprise core, access and PoE network switches supplied and configured in Chandigarh, Mohali and Punjab.",
       keywords: ["network switch supplier Chandigarh", "PoE switch Mohali", "managed switch Punjab"],
     },
   },
@@ -143,14 +144,14 @@ export const products: Product[] = [
     name: "Wireless Access Points",
     featured: true,
     order: 6,
-    summary: "Managed Wi-Fi for offices and campuses.",
+    summary: "Cloud-managed Wi-Fi 6 and 7.",
     types: [
-      { name: "Indoor access points", text: "Ceiling-mount Wi-Fi for offices, schools and hotels." },
-      { name: "Outdoor access points", text: "Weatherproof Wi-Fi for campuses and open areas." },
+      { name: "Indoor access points", text: "Cloud-managed Wi-Fi 6 and 7 for offices, schools and hotels." },
+      { name: "Outdoor access points", text: "Weatherproof Wi-Fi 6 and 7 for campuses and open areas." },
       { name: "Wi-Fi controllers", text: "Central management, roaming and guest access." },
     ],
     useCases: ["Office-wide Wi-Fi", "Guest networks", "Campus and hostel coverage", "Warehouse handhelds"],
-    brands: ["Cisco"],
+    brands: ["Ruckus", "Ubiquiti", "TP-Link Omada", "Arista"],
     relatedSolution: "network-cyber-security",
     faqs: [
       { q: "How many access points do we need?", a: "It depends on area, walls and users. A site survey gives the right count and placement." },
@@ -161,8 +162,8 @@ export const products: Product[] = [
     cardImage: "product-wireless-access-points",
     seo: {
       title: "Wireless Access Points in Chandigarh & Mohali",
-      description: "Managed indoor and outdoor Wi-Fi access points with site survey and setup for offices and campuses in Chandigarh, Mohali and Punjab.",
-      keywords: ["wireless access point Chandigarh", "enterprise Wi-Fi Mohali", "Wi-Fi solutions Punjab"],
+      description: "Cloud-managed Wi-Fi 6 and 7 access points and controllers for offices and campuses in Chandigarh, Mohali and Punjab.",
+      keywords: ["wireless access point Chandigarh", "enterprise Wi-Fi Mohali", "Wi-Fi solutions Punjab", "Wi-Fi 6 access point Chandigarh"],
     },
   },
   {
@@ -170,14 +171,16 @@ export const products: Product[] = [
     name: "Firewalls",
     featured: true,
     order: 7,
-    summary: "Next-generation perimeter security.",
+    summary: "Next-gen, UTM and SD-WAN firewalls.",
     types: [
-      { name: "Branch firewalls", text: "Compact security appliances for small offices and branches." },
+      { name: "Next-gen firewalls (NGFW)", text: "Application control, IPS and VPN in one appliance." },
+      { name: "Unified threat management (UTM)", text: "All-in-one security for small offices and branches." },
       { name: "Enterprise firewalls", text: "High-throughput protection for head offices and data centres." },
-      { name: "Security subscriptions", text: "Threat protection, web filtering and application control licences." },
+      { name: "Virtual firewalls", text: "Firewall protection for cloud and virtualised workloads." },
+      { name: "SD-WAN security appliances", text: "Secure, balanced links between branches and the cloud." },
     ],
     useCases: ["Internet perimeter security", "Web and application filtering", "Remote-user VPN", "Compliance logging"],
-    brands: ["Fortinet", "Sophos"],
+    brands: ["Palo Alto Networks", "Fortinet"],
     relatedSolution: "network-cyber-security",
     faqs: [
       { q: "Do firewalls need yearly licences?", a: "Most next-generation features run on subscriptions. We explain what each licence covers." },
@@ -188,8 +191,8 @@ export const products: Product[] = [
     cardImage: "product-firewalls",
     seo: {
       title: "Firewall Dealer in Chandigarh & Mohali",
-      description: "Next-generation firewalls for branches and enterprises, supplied and configured with VPN and web filtering in Chandigarh, Mohali and Punjab.",
-      keywords: ["firewall dealer Chandigarh", "Fortinet firewall Mohali", "Sophos firewall Punjab"],
+      description: "NGFW, UTM, enterprise, virtual and SD-WAN firewalls, supplied and configured in Chandigarh, Mohali and Punjab.",
+      keywords: ["firewall dealer Chandigarh", "Fortinet firewall Mohali", "Palo Alto firewall Punjab", "UTM firewall Chandigarh"],
     },
   },
   {
@@ -197,15 +200,16 @@ export const products: Product[] = [
     name: "CCTV Surveillance",
     featured: true,
     order: 8,
-    summary: "IP cameras, NVRs and monitoring.",
+    summary: "IP cameras, NVRs, ANPR and storage.",
     types: [
-      { name: "Dome cameras", text: "Discreet indoor cameras for offices, shops and corridors." },
-      { name: "Bullet cameras", text: "Weatherproof cameras for gates, perimeters and parking." },
-      { name: "PTZ cameras", text: "Pan, tilt and zoom coverage for large open areas." },
-      { name: "NVRs and storage", text: "Recorders sized for your cameras and retention period." },
+      { name: "IP cameras", text: "Dome, bullet and PTZ cameras for indoor and outdoor coverage." },
+      { name: "NVRs", text: "Recorders sized for your cameras and retention period." },
+      { name: "ANPR cameras", text: "Automatic number plate recognition for gates and parking." },
+      { name: "Wireless CCTV", text: "Cameras for sites where running cable is hard." },
+      { name: "Surveillance NAS storage", text: "Network storage for long retention and backup of footage." },
     ],
     useCases: ["Office and factory security", "Retail and warehouse monitoring", "Perimeter and gate coverage", "Remote viewing for owners"],
-    brands: ["Hikvision", "CP Plus"],
+    brands: ["Hi-Focus", "Synology", "Asustor"],
     relatedSolution: "surveillance-access-communication",
     faqs: [
       { q: "IP or analogue cameras?", a: "IP cameras give sharper images and smarter features. We recommend IP for new installations." },
@@ -216,8 +220,8 @@ export const products: Product[] = [
     cardImage: "product-cctv-surveillance",
     seo: {
       title: "CCTV Installation in Mohali & Chandigarh",
-      description: "IP CCTV cameras, NVRs and remote monitoring, supplied and installed for offices, factories and sites in Mohali, Chandigarh and Punjab.",
-      keywords: ["CCTV installation Mohali", "CCTV dealer Chandigarh", "IP camera supplier Punjab"],
+      description: "IP cameras, NVRs, ANPR, wireless CCTV and NAS storage, supplied and installed for sites in Mohali, Chandigarh and Punjab.",
+      keywords: ["CCTV installation Mohali", "CCTV dealer Chandigarh", "IP camera supplier Punjab", "ANPR camera Chandigarh"],
     },
   },
   {
@@ -232,7 +236,7 @@ export const products: Product[] = [
       { name: "Door access control", text: "Card and biometric locks with entry logs." },
     ],
     useCases: ["Staff attendance", "Restricted area access", "Visitor management", "Multi-site attendance reports"],
-    brands: ["Matrix", "eSSL"],
+    brands: [],
     relatedSolution: "surveillance-access-communication",
     faqs: [
       { q: "Can attendance data go to payroll?", a: "Most terminals export reports that payroll software can import." },
@@ -259,7 +263,7 @@ export const products: Product[] = [
       { name: "Gateways", text: "Connect existing phone lines and SIP trunks to your PBX." },
     ],
     useCases: ["Office telephony", "Reception and IVR", "Multi-branch extensions", "Call recording"],
-    brands: ["Matrix"],
+    brands: ["Tadiran", "Yealink"],
     relatedSolution: "surveillance-access-communication",
     faqs: [
       { q: "Can branches share one phone system?", a: "Yes. Branches can dial each other as extensions over the network." },
@@ -279,14 +283,17 @@ export const products: Product[] = [
     name: "Online UPS",
     featured: true,
     order: 11,
-    summary: "Double-conversion power protection.",
+    summary: "Single and three-phase online UPS.",
     types: [
-      { name: "Tower UPS", text: "Standalone online UPS for offices and small server rooms." },
+      { name: "Single-phase UPS", text: "Online UPS for offices, labs and small server rooms." },
+      { name: "Three-phase UPS", text: "High-capacity online UPS for data centres and plants." },
       { name: "Rack-mount UPS", text: "Online UPS that fits inside your server rack." },
-      { name: "Modular UPS", text: "Scalable UPS for data centres that grow over time." },
+      { name: "Tower UPS", text: "Standalone online UPS that sits beside your equipment." },
+      { name: "Industrial UPS", text: "Rugged online UPS for factories and harsh conditions." },
+      { name: "Battery banks", text: "Battery banks sized to the backup time you need." },
     ],
     useCases: ["Server rooms and data centres", "Network and CCTV equipment", "Labs and medical devices", "Factory control systems"],
-    brands: ["APC"],
+    brands: ["Numeric", "Delta", "Exide", "Amaron"],
     relatedSolution: "power-electrical-infrastructure",
     faqs: [
       { q: "Why online UPS instead of a regular inverter?", a: "Online UPS gives clean, uninterrupted power with zero transfer time, which IT equipment needs." },
@@ -297,8 +304,8 @@ export const products: Product[] = [
     cardImage: "product-online-ups",
     seo: {
       title: "Online UPS Dealer in Mohali & Chandigarh",
-      description: "Tower, rack-mount and modular online UPS systems sized and installed for IT and critical loads in Mohali, Chandigarh and Punjab.",
-      keywords: ["online UPS dealer Mohali", "online UPS Chandigarh", "APC UPS Punjab"],
+      description: "Single and three-phase, tower, rack-mount and industrial online UPS with battery banks, installed in Mohali, Chandigarh and Punjab.",
+      keywords: ["online UPS dealer Mohali", "online UPS Chandigarh", "Numeric UPS Punjab", "three phase UPS Chandigarh"],
     },
   },
   {
@@ -308,23 +315,23 @@ export const products: Product[] = [
     order: 12,
     summary: "Cooling, power and monitoring built in.",
     types: [
-      { name: "Smart racks", text: "A self-contained mini data centre with cooling, UPS and monitoring." },
-      { name: "Server racks", text: "Floor-standing racks for servers and network equipment." },
-      { name: "Wall-mount racks", text: "Compact racks for switches and patch panels." },
+      { name: "Intelligent server racks", text: "Racks with built-in power, sensors and monitoring." },
+      { name: "Rack cooling and airflow", text: "Cooling and airflow management that keeps equipment in range." },
+      { name: "Monitoring systems", text: "Temperature, humidity, power and door alerts in real time." },
     ],
     useCases: ["Offices without a server room", "Branch IT closets", "Edge and factory IT", "Neat network cabinets"],
-    brands: ["APC"],
+    brands: ["Commrax", "Norden"],
     relatedSolution: "power-electrical-infrastructure",
     faqs: [
       { q: "When should we choose a smart rack?", a: "When you need server-room conditions without building a room: cooling, power and monitoring in one cabinet." },
       { q: "Can a smart rack sit in an office?", a: "Yes. Smart racks are sealed and designed to run quietly in office spaces." },
-      { q: "Do you supply regular racks too?", a: "Yes. We supply floor-standing and wall-mount racks with accessories." },
+      { q: "Can we monitor the rack remotely?", a: "Yes. Monitoring systems send temperature, power and door alerts to your team." },
     ],
     heroImage: "product-smart-racks",
     cardImage: "product-smart-racks",
     seo: {
       title: "Smart Rack & Server Rack Supplier in Punjab",
-      description: "Smart racks with built-in cooling and monitoring, plus server and wall-mount racks, supplied and installed across Punjab and Chandigarh.",
+      description: "Intelligent server racks with cooling, airflow management and monitoring, supplied and installed across Punjab and Chandigarh.",
       keywords: ["server rack supplier Punjab", "smart rack Chandigarh", "network rack Mohali"],
     },
   },

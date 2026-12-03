@@ -2,19 +2,20 @@ export type RackLayer = "patch" | "switch" | "server" | "firewall" | "ups";
 
 export type ProcessStep = { title: string; text: string; layer: RackLayer };
 
+// Process and 4S lines are client-supplied (3 Dec 2026), shortened to one line each.
 export const processSteps: ProcessStep[] = [
-  { title: "Assess", text: "We audit load, space, power and cooling on site.", layer: "patch" },
-  { title: "Design", text: "Rack layouts, cabling and network plans, to scale.", layer: "switch" },
-  { title: "Supply", text: "The right hardware, delivered on time.", layer: "server" },
-  { title: "Install", text: "Our own teams rack, cable, test and label it all.", layer: "firewall" },
-  { title: "Support", text: "Network AMC and on-call support keep it running.", layer: "ups" },
+  { title: "Assess", text: "Your needs and infrastructure, evaluated.", layer: "patch" },
+  { title: "Design", text: "Customised, scalable, future-ready designs.", layer: "switch" },
+  { title: "Supply", text: "Quality-assured hardware, delivered.", layer: "server" },
+  { title: "Install", text: "Installed, configured, commissioned and labelled.", layer: "firewall" },
+  { title: "Support", text: "Monitoring, maintenance, AMC and tech support.", layer: "ups" },
 ];
 
 export const fourS = [
-  { title: "Sales", text: "The right hardware, sourced and supplied." },
-  { title: "Solution", text: "Designs that fit your site and budget." },
-  { title: "Services", text: "Installation by our own dedicated teams." },
-  { title: "Support", text: "Network AMC and help when you need it." },
+  { title: "Sales", text: "The right hardware and solution, supplied." },
+  { title: "Solution", text: "Integrated designs, built on expertise." },
+  { title: "Services", text: "Smart technology from dedicated teams." },
+  { title: "Support", text: "Reliable, on-time support, less downtime." },
 ];
 
 export const whyVir = [

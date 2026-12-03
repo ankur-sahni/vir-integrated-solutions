@@ -1,3 +1,33 @@
-// TODO: client to confirm brand list. On 29 Nov 2026 the client replied "Can provide these brands" to this list.
+// Client-supplied list (3 Dec 2026), spellings normalised. TODO: verify "Commrax" spelling with client.
 // Shown as plain text under "Brands we supply" only; never as logos or partner claims.
-export const brands = ["Dell", "HPE", "HP", "Lenovo", "Cisco", "Fortinet", "Sophos", "Hikvision", "CP Plus", "Matrix", "eSSL", "APC"];
+export const brands = [
+  "Acer",
+  "Hi-Focus",
+  "Commrax",
+  "Palo Alto Networks",
+  "Numeric",
+  "Norden",
+  "Ubiquiti",
+  "CrowdStrike",
+  "Asustor",
+  "Synology",
+  "Tadiran",
+  "Seagate",
+  "WD",
+  "TP-Link Omada",
+  "Arista",
+  "Digisol",
+  "Exide",
+  "Amaron",
+  "Delta",
+  "Honeywell",
+  "Yealink",
+  "Microsoft",
+  "CommScope",
+  "Fortinet",
+  "LG",
+  "Samsung",
+  "Epson",
+  "Brother",
+  "Ruckus",
+];
