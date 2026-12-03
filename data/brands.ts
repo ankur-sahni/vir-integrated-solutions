@@ -1,14 +1,14 @@
-// Client-supplied list (3 Dec 2026), spellings normalised. TODO: verify "Commrax" spelling with client.
+// Client-supplied list (3 Dec 2026), as written.
 // Shown as plain text under "Brands we supply" only; never as logos or partner claims.
 export const brands = [
   "Acer",
-  "Hi-Focus",
+  "Hi-Focus CCTV",
   "Commrax",
-  "Palo Alto Networks",
-  "Numeric",
+  "Palo Alto",
+  "Numeric UPS",
   "Norden",
   "Ubiquiti",
-  "CrowdStrike",
+  "Crowdstrike",
   "Asustor",
   "Synology",
   "Tadiran",
@@ -23,11 +23,11 @@ export const brands = [
   "Honeywell",
   "Yealink",
   "Microsoft",
-  "CommScope",
-  "Fortinet",
+  "Commscope",
+  "Fortinet SASE",
   "LG",
   "Samsung",
-  "Epson",
+  "EPSON",
   "Brother",
   "Ruckus",
 ];

@@ -16,7 +16,7 @@ export function DataCentreStory() {
             </p>
             <RevealText id="story-title" text="From empty rack to live." className="mt-4 text-h2 text-white" />
 
-            <ol className="story-steps relative mt-10 lg:mt-12">
+            <ol className="story-steps relative mt-10 lg:mt-8">
               <span className="story-track absolute top-2 bottom-2 left-[5.5px] w-px bg-[var(--hairline-on-dark)]" aria-hidden>
                 <span className="story-fill absolute inset-0 origin-top bg-blue-on-dark" />
               </span>
@@ -26,14 +26,15 @@ export function DataCentreStory() {
                   data-step-item={i}
                   data-reveal
                   style={{ "--i": i } as React.CSSProperties}
-                  className="story-step relative pb-7 pl-10 last:pb-0 lg:pb-[clamp(12px,2.2svh,28px)]"
+                  className="story-step relative pb-7 pl-10 last:pb-0 lg:pb-[clamp(10px,1.8svh,28px)]"
                 >
                   <span className="story-dot absolute top-[0.55em] left-0 size-3 rounded-full border-2 border-blue-on-dark bg-navy" aria-hidden />
                   <h3 className="font-display text-h3 font-semibold text-white">
                     <span className="mr-3 text-small font-medium text-blue-on-dark">{String(i + 1).padStart(2, "0")}</span>
                     {step.title}
                   </h3>
-                  <p className="mt-1 max-w-[40ch] text-white/85">{step.text}</p>
+                  {/* The client's step lines are long; on desktop they take the full column at a slightly smaller size so the story still fits one screen. */}
+                  <p className="mt-1 max-w-[40ch] text-white/85 lg:max-w-none lg:text-[0.9375rem] lg:leading-normal">{step.text}</p>
                 </li>
               ))}
             </ol>

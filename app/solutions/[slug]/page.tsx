@@ -7,7 +7,6 @@ import { solutionBySlug, solutions } from "@/data/solutions";
 import { productBySlug } from "@/data/products";
 import { processSteps } from "@/data/process";
 import { PageHero } from "@/components/page/PageHero";
-import { FeatureGrid } from "@/components/page/FeatureGrid";
 import { StepList } from "@/components/page/StepList";
 import { FaqSection } from "@/components/page/FaqSection";
 import { CtaBand } from "@/components/page/CtaBand";
@@ -53,10 +52,24 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         morph={solution.slug}
       />
 
-      <FeatureGrid
-        items={solution.capabilities}
-        heading={<SectionHeading id="deliver-title" eyebrow={solution.name} title="What we deliver." />}
-      />
+      <section aria-labelledby="deliver-title" className="bg-white py-16 md:py-24 lg:py-32">
+        <div className="container-x">
+          <SectionHeading id="deliver-title" eyebrow={solution.name} title="What we deliver." />
+          <ul className="mt-14 grid gap-x-8 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+            {solution.scope.map((item, i) => (
+              <li
+                key={item}
+                className="flex items-center gap-4 border-b border-navy/12 py-5 text-[1.0625rem] text-navy"
+                data-reveal
+                style={{ "--i": i % 3 } as React.CSSProperties}
+              >
+                <span className="size-1.5 shrink-0 rounded-full bg-blue" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="bg-mist py-16 md:py-24 lg:py-32">

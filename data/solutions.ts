@@ -1,6 +1,6 @@
 import type { Solution } from "@/types/content";
 
-// Capabilities follow the client's scope lists (3 Dec 2026). TODO: verify FAQ answers with client before launch.
+// Scope lists are the client's own wording (3 Dec 2026). TODO: verify FAQ answers with client before launch.
 export const solutions: Solution[] = [
   {
     slug: "data-centre-it-infrastructure",
@@ -9,13 +9,14 @@ export const solutions: Solution[] = [
     eyebrow: "Data centre",
     headline: "Data centres, planned to last.",
     summary: "Raised floors, cabling, racks, servers and storage.",
-    capabilities: [
-      { title: "Raised flooring", text: "Raised floors that route power, cabling and cooling cleanly." },
-      { title: "Structured cabling", text: "Copper and fibre backbones, labelled, tested and documented." },
-      { title: "Rack enclosures", text: "Server and network racks laid out for airflow and growth." },
-      { title: "Servers and storage", text: "Compute, NAS and SAN sized to your workloads and growth." },
-      { title: "Security", text: "Firewalls, cameras and access control protecting every rack." },
-      { title: "Connected end to end", text: "Designed, built, connected and handed over by one team." },
+    scope: [
+      "Raised flooring",
+      "Structured cabling",
+      "Rack enclosures",
+      "Servers",
+      "Storage",
+      "Security",
+      "Connect end to end",
     ],
     relatedProducts: ["servers", "smart-racks", "network-switches", "online-ups", "computing"],
     faqs: [
@@ -39,13 +40,16 @@ export const solutions: Solution[] = [
     eyebrow: "Network and security",
     headline: "Networks that stay up.",
     summary: "Switching, Wi-Fi, firewalls, XDR and DLP.",
-    capabilities: [
-      { title: "Switching and routing", text: "Core, access and PoE switches, with routers for every site." },
-      { title: "Enterprise Wi-Fi", text: "Access points and controllers for full, roaming coverage." },
-      { title: "Gateways and NICs", text: "Gateways and network cards matched to your links." },
-      { title: "Next-generation firewalls", text: "Perimeter security with application control, VPN and web filtering." },
-      { title: "XDR", text: "Detection and response across endpoints, network and cloud." },
-      { title: "Data loss prevention", text: "DLP policies that stop sensitive data leaving the business." },
+    scope: [
+      "Switching",
+      "Routers",
+      "Wi-Fi",
+      "Controllers",
+      "NIC",
+      "Gateways",
+      "Firewalls",
+      "XDR",
+      "DLP",
     ],
     relatedProducts: ["network-switches", "firewalls", "routers", "wireless-access-points"],
     faqs: [
@@ -69,13 +73,20 @@ export const solutions: Solution[] = [
     eyebrow: "Surveillance and access",
     headline: "See, secure, connect.",
     summary: "CCTV, access, telephony and fire alarms.",
-    capabilities: [
-      { title: "IP CCTV and VMS", text: "IP cameras with video management software (VMS)." },
-      { title: "Face recognition attendance", text: "Biometric face recognition linked to time and attendance." },
-      { title: "Entry control", text: "EM locks, turnstile gates and boom barriers for doors and gates." },
-      { title: "Business telephony", text: "IP PBX and EPABX systems, with SIP trunks for your lines." },
-      { title: "Video conferencing", text: "Conferencing systems for boardrooms and meeting rooms." },
-      { title: "PA and fire alarms", text: "Public address speakers, and smoke and fire alarm systems." },
+    scope: [
+      "IP cameras",
+      "VMS",
+      "Biometric face recognition system",
+      "EM locks",
+      "Turnstile gates",
+      "Boom barriers",
+      "Time & attendance systems",
+      "IP PBX systems",
+      "EPABX systems",
+      "SIP trunks",
+      "Video conferencing systems",
+      "PA systems with speakers",
+      "Smoke & fire alarm system",
     ],
     relatedProducts: ["cctv-surveillance", "biometric-access-control", "ip-pbx"],
     faqs: [
@@ -99,13 +110,17 @@ export const solutions: Solution[] = [
     eyebrow: "Power and electrical",
     headline: "Clean power, zero surprises.",
     summary: "Online UPS, batteries, switchgear and earthing.",
-    capabilities: [
-      { title: "Online UPS and AMC", text: "Single and three-phase UPS, sized, installed and maintained." },
-      { title: "Inverters and batteries", text: "Inverters, battery banks and SMF batteries for the backup you need." },
-      { title: "Switchgear", text: "Switchgear and distribution planned for IT and critical loads." },
-      { title: "LT and HT power cables", text: "Rated power cables laid neatly to every panel and rack." },
-      { title: "Earthing and lightning protection", text: "Protection for equipment and data against surges and strikes." },
-      { title: "Intelligent PDUs", text: "Metered, switchable power with monitoring at every rack." },
+    scope: [
+      "Online UPS systems: single phase & three phase",
+      "Rack mount UPS",
+      "Inverter",
+      "Battery banks",
+      "SMF batteries",
+      "Switchgear",
+      "LT-HT power cables",
+      "Earthing & lightning protection",
+      "Intelligent PDUs",
+      "UPS AMC",
     ],
     relatedProducts: ["online-ups", "smart-racks", "servers"],
     faqs: [
@@ -129,13 +144,13 @@ export const solutions: Solution[] = [
     eyebrow: "Web and app development",
     headline: "Software, built to fit.",
     summary: "Websites, portals, apps and custom software.",
-    capabilities: [
-      { title: "Corporate websites", text: "Fast, search-friendly websites that turn visitors into enquiries." },
-      { title: "Custom web portals", text: "Dashboards and portals built around your workflow." },
-      { title: "Mobile apps", text: "Android and iOS apps for customers, field teams and staff." },
-      { title: "Custom software", text: "Software shaped to the way your business runs." },
-      { title: "SaaS platforms", text: "Software-as-a-service products, built to scale with users." },
-      { title: "Domain and hosting", text: "Domain registration, web hosting and updates after launch." },
+    scope: [
+      "Corporate & business website development",
+      "Custom web portals",
+      "Domain & web hosting",
+      "Mobile app development",
+      "Custom software development",
+      "Software as a Service (SaaS)",
     ],
     relatedProducts: ["computing", "servers"],
     faqs: [

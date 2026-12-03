@@ -2,20 +2,20 @@ export type RackLayer = "patch" | "switch" | "server" | "firewall" | "ups";
 
 export type ProcessStep = { title: string; text: string; layer: RackLayer };
 
-// Process and 4S lines are client-supplied (3 Dec 2026), shortened to one line each.
+// Process and 4S lines are the client's own wording (3 Dec 2026).
 export const processSteps: ProcessStep[] = [
-  { title: "Assess", text: "Your needs and infrastructure, evaluated.", layer: "patch" },
-  { title: "Design", text: "Customised, scalable, future-ready designs.", layer: "switch" },
-  { title: "Supply", text: "Quality-assured hardware, delivered.", layer: "server" },
-  { title: "Install", text: "Installed, configured, commissioned and labelled.", layer: "firewall" },
-  { title: "Support", text: "Monitoring, maintenance, AMC and tech support.", layer: "ups" },
+  { title: "Assess", text: "Understand requirements, evaluate infrastructure and identify project needs.", layer: "patch" },
+  { title: "Design", text: "Develop customized, scalable and future ready design.", layer: "switch" },
+  { title: "Supply", text: "Deliver quality-assured hardware, equipment and technology components.", layer: "server" },
+  { title: "Install", text: "Execute professional installation, configuration, integration and commissioning with labelling.", layer: "firewall" },
+  { title: "Support", text: "Ensure continuous support through monitoring, maintenance, optimize, AMC & technical support.", layer: "ups" },
 ];
 
 export const fourS = [
-  { title: "Sales", text: "The right hardware and solution, supplied." },
-  { title: "Solution", text: "Integrated designs, built on expertise." },
-  { title: "Services", text: "Smart technology from dedicated teams." },
-  { title: "Support", text: "Reliable, on-time support, less downtime." },
+  { title: "Sales", text: "Right hardware & solution pitched, sourced and supplied." },
+  { title: "Solution", text: "Design integrated solutions through technology & expertise." },
+  { title: "Services", text: "Smart technology, seamless services with our dedicated teams." },
+  { title: "Support", text: "Reliable support on time, minimizing downtime, maximizing performance." },
 ];
 
 export const whyVir = [
