@@ -11,5 +11,6 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const product = productBySlug((await params).slug);
-  return renderOg({ eyebrow: "Products", title: product ? `${product.name}. ${product.summary}` : "Hardware, supplied right." });
+  // Name only: the client's summaries are too long for the share card.
+  return renderOg({ eyebrow: "Products", title: product ? `${product.name}.` : "Hardware, supplied right." });
 }

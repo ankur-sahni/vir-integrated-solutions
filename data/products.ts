@@ -313,10 +313,10 @@ export const products: Product[] = [
     name: "Smart Racks",
     featured: true,
     order: 12,
-    summary: "Intelligent server racks, rack cooling & airflow management, monitoring systems.",
+    summary: "Intelligent server racks, racks cooling-airflow management, monitoring systems.",
     types: [
       { name: "Intelligent server racks", text: "Racks with built-in power, sensors and monitoring." },
-      { name: "Rack cooling & airflow management", text: "Cooling and airflow management that keeps equipment in range." },
+      { name: "Racks cooling-airflow management", text: "Cooling and airflow management that keeps equipment in range." },
       { name: "Monitoring systems", text: "Temperature, humidity, power and door alerts in real time." },
     ],
     useCases: ["Offices without a server room", "Branch IT closets", "Edge and factory IT", "Neat network cabinets"],

@@ -1,6 +1,6 @@
 import type { Solution } from "@/types/content";
 
-// Scope lists are the client's own wording (3 Dec 2026). TODO: verify FAQ answers with client before launch.
+// Scope lists are the client's own wording (3 Dec 2026; Surveillance revised 4 Dec). TODO: verify FAQ answers with client before launch.
 export const solutions: Solution[] = [
   {
     slug: "data-centre-it-infrastructure",
@@ -72,7 +72,7 @@ export const solutions: Solution[] = [
     shortName: "Surveillance & Access",
     eyebrow: "Surveillance and access",
     headline: "See, secure, connect.",
-    summary: "CCTV, access, telephony and fire alarms.",
+    summary: "CCTV, access, telephony and PA systems.",
     scope: [
       "IP cameras",
       "VMS",
@@ -85,8 +85,7 @@ export const solutions: Solution[] = [
       "EPABX systems",
       "SIP trunks",
       "Video conferencing systems",
-      "PA systems with speakers",
-      "Smoke & fire alarm system",
+      "PA systems",
     ],
     relatedProducts: ["cctv-surveillance", "biometric-access-control", "ip-pbx"],
     faqs: [
@@ -99,8 +98,8 @@ export const solutions: Solution[] = [
     cardImage: "solution-surveillance",
     seo: {
       title: "CCTV, Biometric & IP PBX Installation in Mohali",
-      description: "CCTV, face recognition attendance, turnstiles, boom barriers, IP PBX and fire alarms for sites in Mohali, Chandigarh and North India.",
-      keywords: ["CCTV installation Mohali", "biometric attendance system Chandigarh", "IP PBX Punjab", "turnstile gate Chandigarh", "boom barrier Mohali", "fire alarm system Punjab"],
+      description: "CCTV, face recognition attendance, turnstiles, boom barriers, IP PBX and PA systems for sites in Mohali, Chandigarh and North India.",
+      keywords: ["CCTV installation Mohali", "biometric attendance system Chandigarh", "IP PBX Punjab", "turnstile gate Chandigarh", "boom barrier Mohali", "EPABX system Punjab"],
     },
   },
   {
