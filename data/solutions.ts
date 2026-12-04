@@ -1,6 +1,6 @@
 import type { Solution } from "@/types/content";
 
-// Scope lists are the client's own wording (3 Dec 2026; Surveillance revised 4 Dec). TODO: verify FAQ answers with client before launch.
+// Scope lists are the client's own wording (3 Dec 2026; Surveillance revised 4 Dec). Summaries use the first items of each list. TODO: verify FAQ answers with client before launch.
 export const solutions: Solution[] = [
   {
     slug: "data-centre-it-infrastructure",
@@ -8,7 +8,7 @@ export const solutions: Solution[] = [
     shortName: "Data Centre",
     eyebrow: "Data centre",
     headline: "Data centres, planned to last.",
-    summary: "Raised floors, cabling, racks, servers and storage.",
+    summary: "Raised flooring, structured cabling, rack enclosures, servers, storage.",
     scope: [
       "Raised flooring",
       "Structured cabling",
@@ -39,7 +39,7 @@ export const solutions: Solution[] = [
     shortName: "Network & Security",
     eyebrow: "Network and security",
     headline: "Networks that stay up.",
-    summary: "Switching, Wi-Fi, firewalls, XDR and DLP.",
+    summary: "Switching, routers, Wi-Fi, firewalls, XDR, DLP.",
     scope: [
       "Switching",
       "Routers",
@@ -72,7 +72,7 @@ export const solutions: Solution[] = [
     shortName: "Surveillance & Access",
     eyebrow: "Surveillance and access",
     headline: "See, secure, connect.",
-    summary: "CCTV, access, telephony and PA systems.",
+    summary: "IP cameras, VMS, biometrics, access control, IP PBX, PA systems.",
     scope: [
       "IP cameras",
       "VMS",
@@ -108,7 +108,7 @@ export const solutions: Solution[] = [
     shortName: "Power & Electrical",
     eyebrow: "Power and electrical",
     headline: "Clean power, zero surprises.",
-    summary: "Online UPS, batteries, switchgear and earthing.",
+    summary: "Online UPS systems, inverters, battery banks, switchgear, earthing.",
     scope: [
       "Online UPS systems: single phase & three phase",
       "Rack mount UPS",
@@ -142,7 +142,7 @@ export const solutions: Solution[] = [
     shortName: "Software",
     eyebrow: "Web and app development",
     headline: "Software, built to fit.",
-    summary: "Websites, portals, apps and custom software.",
+    summary: "Corporate websites, web portals, mobile apps, custom software.",
     scope: [
       "Corporate & business website development",
       "Custom web portals",
