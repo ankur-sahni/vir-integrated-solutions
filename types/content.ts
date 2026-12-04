@@ -33,7 +33,8 @@ export type Solution = {
   eyebrow: string;
   headline: string;
   summary: string;
-  capabilities: { title: string; text: string }[];
+  /** What the solution covers, as listed by the client. */
+  scope: string[];
   relatedProducts: ProductSlug[];
   faqs: Faq[];
   heroImage: ImageKey;

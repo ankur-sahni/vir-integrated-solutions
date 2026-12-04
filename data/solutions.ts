@@ -1,6 +1,6 @@
 import type { Solution } from "@/types/content";
 
-// TODO: verify FAQ answers with client before launch.
+// Scope lists are the client's own wording (3 Dec 2026; Surveillance revised 4 Dec). TODO: verify FAQ answers with client before launch.
 export const solutions: Solution[] = [
   {
     slug: "data-centre-it-infrastructure",
@@ -8,14 +8,15 @@ export const solutions: Solution[] = [
     shortName: "Data Centre",
     eyebrow: "Data centre",
     headline: "Data centres, planned to last.",
-    summary: "Racks, servers, storage and cabling, built end to end.",
-    capabilities: [
-      { title: "Site assessment", text: "Load, power and cooling audited before any rack is ordered." },
-      { title: "Rack and layout design", text: "Hot and cold aisles, rack elevations and cable paths drawn to scale." },
-      { title: "Servers and storage", text: "Compute, NAS and SAN sized to your workloads and growth." },
-      { title: "Structured cabling", text: "Copper and fibre backbones, labelled, tested and documented." },
-      { title: "Power and cooling", text: "Online UPS, PDUs, earthing and precision cooling for critical loads." },
-      { title: "Handover and documentation", text: "As-built drawings, port maps and asset lists for your team." },
+    summary: "Raised floors, cabling, racks, servers and storage.",
+    scope: [
+      "Raised flooring",
+      "Structured cabling",
+      "Rack enclosures",
+      "Servers",
+      "Storage",
+      "Security",
+      "Connect end to end",
     ],
     relatedProducts: ["servers", "smart-racks", "network-switches", "online-ups", "computing"],
     faqs: [
@@ -28,8 +29,8 @@ export const solutions: Solution[] = [
     cardImage: "solution-data-centre",
     seo: {
       title: "Data Centre Setup in Chandigarh & Mohali",
-      description: "Data centre and server room setup in Chandigarh, Mohali and North India: racks, servers, cabling, UPS and cooling, planned and installed end to end.",
-      keywords: ["data centre setup Chandigarh", "data centre solutions Mohali", "server room setup Punjab"],
+      description: "Data centre setup in Chandigarh, Mohali and North India: raised flooring, structured cabling, racks, servers and storage, installed end to end.",
+      keywords: ["data centre setup Chandigarh", "data centre solutions Mohali", "server room setup Punjab", "structured cabling Mohali", "raised flooring Chandigarh"],
     },
   },
   {
@@ -38,14 +39,17 @@ export const solutions: Solution[] = [
     shortName: "Network & Security",
     eyebrow: "Network and security",
     headline: "Networks that stay up.",
-    summary: "Switching, Wi-Fi and firewalls built for uptime.",
-    capabilities: [
-      { title: "LAN design", text: "Core, distribution and access layers sized for growth." },
-      { title: "Enterprise Wi-Fi", text: "Site surveys and managed access points for full, roaming coverage." },
-      { title: "Next-generation firewalls", text: "Perimeter security with application control, VPN and web filtering." },
-      { title: "Segmentation and VLANs", text: "Guest, staff and device traffic kept apart by design." },
-      { title: "Secure remote access", text: "Site-to-site and user VPNs for branches and remote teams." },
-      { title: "Network AMC", text: "Scheduled health checks, firmware updates and on-call support." },
+    summary: "Switching, Wi-Fi, firewalls, XDR and DLP.",
+    scope: [
+      "Switching",
+      "Routers",
+      "Wi-Fi",
+      "Controllers",
+      "NIC",
+      "Gateways",
+      "Firewalls",
+      "XDR",
+      "DLP",
     ],
     relatedProducts: ["network-switches", "firewalls", "routers", "wireless-access-points"],
     faqs: [
@@ -58,8 +62,8 @@ export const solutions: Solution[] = [
     cardImage: "solution-network",
     seo: {
       title: "Network & Cyber Security Solutions in Mohali",
-      description: "Network design, enterprise Wi-Fi and next-generation firewalls for businesses in Mohali, Chandigarh and North India, with network AMC.",
-      keywords: ["network security solutions Mohali", "firewall dealer Chandigarh", "enterprise Wi-Fi Punjab"],
+      description: "Switching, enterprise Wi-Fi, firewalls, XDR and DLP for businesses in Mohali, Chandigarh and North India, with network AMC.",
+      keywords: ["network security solutions Mohali", "firewall dealer Chandigarh", "enterprise Wi-Fi Punjab", "XDR solutions Chandigarh", "DLP solution Mohali"],
     },
   },
   {
@@ -68,14 +72,20 @@ export const solutions: Solution[] = [
     shortName: "Surveillance & Access",
     eyebrow: "Surveillance and access",
     headline: "See, secure, connect.",
-    summary: "CCTV, biometrics and IP PBX for safer sites.",
-    capabilities: [
-      { title: "IP CCTV systems", text: "Cameras, NVRs and storage sized for the coverage and retention you need." },
-      { title: "Remote monitoring", text: "Live and recorded footage on desktop and mobile, securely." },
-      { title: "Biometric attendance", text: "Face and fingerprint terminals linked to attendance reports." },
-      { title: "Door access control", text: "Card and biometric locks with role-based entry and logs." },
-      { title: "IP PBX telephony", text: "Extensions, IVR and call routing over your data network." },
-      { title: "Integration", text: "Cameras, access and phones on one well-planned network." },
+    summary: "CCTV, access, telephony and PA systems.",
+    scope: [
+      "IP cameras",
+      "VMS",
+      "Biometric face recognition system",
+      "EM locks",
+      "Turnstile gates",
+      "Boom barriers",
+      "Time & attendance systems",
+      "IP PBX systems",
+      "EPABX systems",
+      "SIP trunks",
+      "Video conferencing systems",
+      "PA systems",
     ],
     relatedProducts: ["cctv-surveillance", "biometric-access-control", "ip-pbx"],
     faqs: [
@@ -88,8 +98,8 @@ export const solutions: Solution[] = [
     cardImage: "solution-surveillance",
     seo: {
       title: "CCTV, Biometric & IP PBX Installation in Mohali",
-      description: "CCTV installation, biometric attendance, door access control and IP PBX for offices and sites in Mohali, Chandigarh and North India.",
-      keywords: ["CCTV installation Mohali", "biometric attendance system Chandigarh", "IP PBX Punjab"],
+      description: "CCTV, face recognition attendance, turnstiles, boom barriers, IP PBX and PA systems for sites in Mohali, Chandigarh and North India.",
+      keywords: ["CCTV installation Mohali", "biometric attendance system Chandigarh", "IP PBX Punjab", "turnstile gate Chandigarh", "boom barrier Mohali", "EPABX system Punjab"],
     },
   },
   {
@@ -98,14 +108,18 @@ export const solutions: Solution[] = [
     shortName: "Power & Electrical",
     eyebrow: "Power and electrical",
     headline: "Clean power, zero surprises.",
-    summary: "Online UPS, smart racks and clean power for critical loads.",
-    capabilities: [
-      { title: "Online UPS", text: "Double-conversion UPS sized to your load and backup time." },
-      { title: "Smart racks", text: "Racks with built-in cooling, power distribution and monitoring." },
-      { title: "Electrical panels", text: "Distribution panels planned for IT and critical loads." },
-      { title: "Earthing", text: "Dedicated earthing to protect equipment and data." },
-      { title: "Precision cooling", text: "Cooling matched to the heat load of servers and network gear." },
-      { title: "Power cabling", text: "Neat, rated power runs to every rack and device." },
+    summary: "Online UPS, batteries, switchgear and earthing.",
+    scope: [
+      "Online UPS systems: single phase & three phase",
+      "Rack mount UPS",
+      "Inverter",
+      "Battery banks",
+      "SMF batteries",
+      "Switchgear",
+      "LT-HT power cables",
+      "Earthing & lightning protection",
+      "Intelligent PDUs",
+      "UPS AMC",
     ],
     relatedProducts: ["online-ups", "smart-racks", "servers"],
     faqs: [
@@ -118,8 +132,8 @@ export const solutions: Solution[] = [
     cardImage: "solution-power",
     seo: {
       title: "Online UPS & Smart Racks in Mohali, Punjab",
-      description: "Online UPS, smart racks, electrical panels, earthing and precision cooling for IT and critical loads across Mohali, Chandigarh and Punjab.",
-      keywords: ["online UPS dealer Mohali", "server rack supplier Punjab", "smart rack Chandigarh"],
+      description: "Online UPS, battery banks, switchgear, power cabling, earthing and intelligent PDUs for critical loads in Mohali, Chandigarh and Punjab.",
+      keywords: ["online UPS dealer Mohali", "server rack supplier Punjab", "smart rack Chandigarh", "SMF battery dealer Mohali", "earthing and lightning protection Punjab"],
     },
   },
   {
@@ -128,16 +142,16 @@ export const solutions: Solution[] = [
     shortName: "Software",
     eyebrow: "Web and app development",
     headline: "Software, built to fit.",
-    summary: "Websites and business apps, built for web and mobile.",
-    capabilities: [
-      { title: "Business websites", text: "Fast, search-friendly websites that turn visitors into enquiries." },
-      { title: "Web applications", text: "Dashboards, portals and internal tools built around your workflow." },
-      { title: "Mobile apps", text: "Android and iOS apps for customers, field teams and staff." },
-      { title: "Integrations", text: "Connect forms, CRMs, payment and messaging to your systems." },
-      { title: "Hosting and support", text: "Deployment, monitoring and updates after launch." },
+    summary: "Websites, portals, apps and custom software.",
+    scope: [
+      "Corporate & business website development",
+      "Custom web portals",
+      "Domain & web hosting",
+      "Mobile app development",
+      "Custom software development",
+      "Software as a Service (SaaS)",
     ],
     relatedProducts: ["computing", "servers"],
-    // TODO: confirm software scope with client (websites, apps, custom software; in-house or partner).
     faqs: [
       { q: "Do you build both websites and mobile apps?", a: "Yes. We build business websites, web applications and mobile apps." },
       { q: "Can you connect a website to our existing systems?", a: "Yes. We integrate forms, CRMs, payments and messaging where your systems allow it." },
@@ -147,8 +161,8 @@ export const solutions: Solution[] = [
     cardImage: "solution-software",
     seo: {
       title: "Web & App Development Company in Mohali",
-      description: "Websites, web applications and mobile apps for businesses in Mohali, Chandigarh and North India, with integration and support after launch.",
-      keywords: ["web and app development company Mohali", "website development Chandigarh", "mobile app development Punjab"],
+      description: "Websites, web portals, mobile apps, custom software and hosting for businesses in Mohali, Chandigarh and North India.",
+      keywords: ["web and app development company Mohali", "website development Chandigarh", "mobile app development Punjab", "custom software development Mohali", "web hosting Chandigarh"],
     },
   },
 ];
