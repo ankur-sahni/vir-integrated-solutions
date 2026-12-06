@@ -5,7 +5,7 @@ export const site = {
   description:
     "IT infrastructure, data centres, networking, security and power for corporates and enterprises across North India.",
   domain: "https://virintsol.com",
-  phones: ["+91 98723 51619", "+91 94630 31619", "+91 98162 33939"],
+  phones: ["+91 98723 51619", "+91 94630 31619", "+91 94183 41619"],
   // TODO: confirm with client which number has WhatsApp.
   whatsapp: "919872351619",
   email: "cs@virintsol.com",
